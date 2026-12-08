@@ -4,8 +4,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
 <style>
-:root{--bg:#ece6d3;--card:#f8f4e7;--ink:#32281f;--mut:#82775f;--line:#ddd3b6;--br:#4f6b5f;--gr:#5f6f45;--grl:#e0e5cb;--sand:#ebe3ca;--wine:#6e2433;--wine2:#4b1520;--gold:#b8995a;--red:#9c3b34;--redl:#f1ddd4;--sh:0 1px 2px rgba(60,45,20,.06),0 12px 32px rgba(60,45,20,.08);--fh:"Cormorant Garamond",Georgia,"Times New Roman",serif;--fs:"Marck Script","Cormorant Garamond",Georgia,serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1913;--card:#26231a;--ink:#efe6d0;--mut:#a99d84;--line:#3a3525;--br:#a6c1b2;--gr:#a2b783;--grl:#313823;--sand:#322d20;--wine:#8f3045;--wine2:#6e2433;--gold:#cdae6c;--red:#e39a86;--redl:#4a2a24;--sh:none;color-scheme:dark}}
+:root{--bg:#f6f2e8;--card:#fffdf9;--ink:#2f2a24;--mut:#8a8173;--line:#ebe3d2;--br:#4f6b5f;--gr:#62784c;--grl:#e8eedb;--sand:#f1ebdc;--wine:#7a2e3d;--wine2:#5a1f2c;--gold:#b9995a;--red:#a8453b;--redl:#f7e5df;--sh:0 1px 2px rgba(60,45,20,.04),0 10px 30px rgba(60,45,20,.06);--fh:"Cormorant Garamond",Georgia,"Times New Roman",serif;--fs:"Marck Script","Cormorant Garamond",Georgia,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root[data-theme="auto"]{--bg:#1b1913;--card:#26231a;--ink:#efe6d0;--mut:#a99d84;--line:#3a3525;--br:#a6c1b2;--gr:#a2b783;--grl:#313823;--sand:#322d20;--wine:#8f3045;--wine2:#6e2433;--gold:#cdae6c;--red:#e39a86;--redl:#4a2a24;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1913;--card:#26231a;--ink:#efe6d0;--mut:#a99d84;--line:#3a3525;--br:#a6c1b2;--gr:#a2b783;--grl:#313823;--sand:#322d20;--wine:#8f3045;--wine2:#6e2433;--gold:#cdae6c;--red:#e39a86;--redl:#4a2a24;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3,.logo{margin:0;font-family:var(--fh)}
@@ -92,16 +93,60 @@ label{display:block;font-size:12px;color:var(--mut);margin:13px 0 4px;font-weigh
 main{padding:18px 14px 110px}.ph h1{font-size:38px}.hero{padding:34px 14px 52px}.hero h1{font-size:30px}.hero small{font-size:21px}.hero p{font-size:22px}
 .day{min-height:54px}.ev{display:none}.f2{grid-template-columns:1fr}.card h2{font-size:25px}
 #ov{align-items:flex-end;padding:0}#ov .box{border-radius:24px 24px 0 0;max-width:none;max-height:94vh}#toast{bottom:100px}.tm{width:54px}}
+.dh{font-family:var(--fh);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:16px 4px 2px;display:flex;align-items:center;gap:10px}
+.dh::after{content:"";flex:1;height:1px;background:var(--line)}.dh:first-child{margin-top:4px}
+.lk{cursor:pointer}.lk:hover{text-decoration:underline}
+.lnk{color:var(--br);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.btn.meet{background:#2f6f5e;box-shadow:none;display:inline-block}
+.mf{position:sticky;bottom:-24px;background:var(--card);padding:14px 0 4px;margin:18px 0 -6px;border-top:1px solid var(--line);z-index:2}
+.gbox{background:var(--grl);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:14px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:400}
+.gbox.m{color:var(--mut)}label.c.gbox{margin-top:14px}
+details.help{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details.help summary{cursor:pointer;font-weight:600;color:var(--br)}details.help ol{padding-left:20px;margin:10px 0 4px}details.help li{margin-bottom:9px}
+@media(max-width:800px){.rt .acts{justify-content:flex-start}.li{flex-wrap:wrap}.rt{text-align:left;width:100%;padding-left:76px}}
+/* v3: светлое, воздушное оформление */
+body{font-size:16px}
+#side{background:var(--card);color:var(--ink);border-right:1px solid var(--line)}
+.logo{border-bottom:1px solid var(--line);color:var(--ink)}.logo span{color:var(--br);font-size:34px}.logo small{color:var(--gold)}
+#nav button{color:var(--ink)}#nav button:hover{background:var(--sand);color:var(--ink)}
+#nav button.on{background:var(--grl);border-color:transparent;color:var(--gr);font-weight:700;box-shadow:none}
+#nav button i{color:var(--gold)}#nav button.on i{color:var(--gr)}
+.me{color:var(--mut);border-top:1px solid var(--line)}
+main{padding-top:26px}
+.hero{padding:34px 20px 56px;background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.6),transparent 55%),radial-gradient(ellipse at 90% 20%,rgba(222,196,132,.5),transparent 48%),radial-gradient(circle at -4% 112%,#4d6139 0 23%,transparent 24%),radial-gradient(circle at 104% 102%,#566a41 0 19%,transparent 20%),linear-gradient(180deg,#d3ddcf 0%,#a7b99d 48%,#738a5c 100%)}
+.hero h1{font-size:36px}.hero small{font-size:22px}.hero p{font-size:24px}
+.hero h1{color:#2c3a22;text-shadow:0 1px 14px rgba(255,255,255,.5)}.hero small{color:#44563a}.hero p{color:#6a5320}.hero .hn{color:#2c3a22;border-color:rgba(44,58,34,.45);background:rgba(255,255,255,.4)}
+.card,.st{border-radius:22px;box-shadow:var(--sh)}
+.btn{box-shadow:none}.btn:hover{filter:brightness(1.08)}
+.li{padding:14px 8px}
+.next{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:20px;padding:16px 20px;margin-bottom:18px;box-shadow:var(--sh)}
+.next .nt{font-family:var(--fh);font-weight:700;font-size:26px;line-height:1.2}
+.seg{display:flex;gap:4px;background:var(--sand);padding:4px;border-radius:14px;width:fit-content;margin:0 auto 16px}
+.seg button{border:0;background:none;padding:8px 22px;border-radius:11px;cursor:pointer;color:var(--mut);font-weight:600}
+.seg button.on{background:var(--card);color:var(--br);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px}
+.wd{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:9px;min-height:130px}
+.wd.t{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}
+.wh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;cursor:pointer;color:var(--br)}.wh span{display:inline-block}.wh span::first-letter{text-transform:uppercase}
+.wh i{font-style:normal;color:var(--gold);font-size:18px;line-height:1}
+.wl{border-left:4px solid var(--br);background:var(--card);border-radius:8px;padding:5px 8px;margin-top:6px;font-size:13px;cursor:pointer;line-height:1.3}
+.wl:hover{background:var(--sand)}.we{margin-top:8px;font-size:12px}
+#fab{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;border:0;background:var(--wine);color:#fbf1d8;font-size:32px;line-height:1;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(90,31,44,.4);z-index:30;transition:.15s}
+#fab:hover{transform:scale(1.07)}
+@media(max-width:800px){#side{background:var(--card);border-top:1px solid var(--line)}#nav button{color:var(--mut)}#nav button.on{color:var(--gr)}
+.week{grid-template-columns:1fr}.wd{min-height:0}#fab{right:16px;bottom:88px;width:54px;height:54px}.hero h1{font-size:28px}.next .nt{font-size:22px}}
 </style></head><body>
 <div id="shell"><aside id="side"><div class="logo"><i>✦</i><span>Кабинет</span><small>репетитора</small></div><nav id="nav"></nav><div class="me" id="who"></div></aside>
 <main id="app"></main></div>
-<div id="ov"><div class="box" id="box"></div></div><div id="toast"></div>
+<div id="ov"><div class="box" id="box"></div></div><button id="fab" title="Новое занятие" onclick="editLesson(null,''+today)">+</button><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+(()=>{try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}})();
 const S={subjects:[],students:[],lessons:[],settings:[],files:[]};let db,view="home",me="";
+const GG={configured:false,connected:false,email:"",redirect:""},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Minsk";
 const now=new Date(),pad=n=>String(n).padStart(2,"0"),ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const today=ds(now);let cal={y:now.getFullYear(),m:now.getMonth(),sel:today},fm={y:now.getFullYear(),m:now.getMonth()},lf={st:"",unpaid:false},sf={q:"",sub:""},df={q:"",st:""};
+const today=ds(now);let cal={y:now.getFullYear(),m:now.getMonth(),sel:today,mode:"week"},fm={y:now.getFullYear(),m:now.getMonth()},lf={st:"",unpaid:false,when:""},sf={q:"",sub:""},df={q:"",st:""};
 const MON=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const STAT={planned:"Запланировано",done:"Проведено",cancel:"Отменено"},PAL=["#6b7a4f","#6e2433","#b08a45","#4f6b5f","#8a5a3b","#8f6a7a","#a8743f"];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -141,37 +186,52 @@ catch(e){alert("Не удалось загрузить «"+f.name+"»: "+e.messa
 async function delFile(id){if(!confirm("Удалить документ?"))return;try{await api("DELETE","/api/file/"+id);S.files=S.files.filter(f=>f.id!==id);refreshFiles();toast("Удалено")}catch(e){alert(e.message)}}
 
 /* ---------- занятия ---------- */
-function lessonRow(l,showDate){const s=stu(l.studentId)||{name:"(ученик удалён)"},sb=subj(l.subjectId),e=endT(l.time,l.dur);
+function lessonRow(l,showDate){const s=stu(l.studentId)||{name:"(ученик удалён)"},sb=subj(l.subjectId),e=endT(l.time,l.dur),mt=l.meet&&/^https:\/\//.test(l.meet)&&l.status!=="cancel";
 return `<div class="li"><div class="tm"><b>${esc(l.time)}</b><span>${e?"– "+e:""}</span></div>
-<div class="bd"><div><b style="cursor:pointer" onclick="card('${l.studentId}')">${esc(s.name)}</b> ${sb?tag(sb):""}</div>
-<div class="m">${showDate?dsh(l.date)+" · ":""}<span class="${l.status==="done"?"ok":l.status==="cancel"?"debt":""}">${STAT[l.status]}</span>${l.notes?" · "+esc(l.notes):""}${S.files.some(f=>f.lessonId===l.id)?" · 📎":""}</div></div>
+<div class="bd"><div><b class="lk" onclick="card('${l.studentId}')">${esc(s.name)}</b> ${sb?tag(sb):""}</div>
+<div class="m">${showDate?dsh(l.date)+" · ":""}<span class="${l.status==="done"?"ok":l.status==="cancel"?"debt":""}">${STAT[l.status]}</span>${l.notes?" · "+esc(l.notes):""}${l.eventId?" · в Google Календаре":""}${S.files.some(f=>f.lessonId===l.id)?" · 📎":""}</div></div>
 <div class="rt"><b>${money(l.amount)}</b><div class="m ${l.status==="done"&&!l.paid?"debt":l.paid?"ok":""}">${l.paid?"✓ оплачено":l.status==="cancel"?"":"не оплачено"}</div>
-<div class="acts">${l.status==="planned"?`<button class="btn ok2 sm" onclick="setL('${l.id}',{status:'done'})">✓ Проведено</button>`:""}${!l.paid&&l.status!=="cancel"?`<button class="btn alt sm" onclick="setL('${l.id}',{paid:true})">◎ Оплачено</button>`:""}<button class="btn ghost sm" onclick="editLesson('${l.id}')">✏️</button></div></div></div>`}
+<div class="acts">${mt?`<a class="btn sm meet" href="${esc(l.meet)}" target="_blank" rel="noopener">▶ Meet</a>`:""}${l.status==="planned"?`<button class="btn ok2 sm" onclick="setL('${l.id}',{status:'done'})">✓ Проведено</button>`:""}${!l.paid&&l.status!=="cancel"?`<button class="btn alt sm" onclick="setL('${l.id}',{paid:true})">◎ Оплачено</button>`:""}<button class="btn ghost sm" onclick="editLesson('${l.id}')">✏️</button></div></div></div>`}
+function grp(ls){let o="",last="";ls.forEach(l=>{if(l.date!==last){last=l.date;o+=`<div class="dh">${dl(l.date)}</div>`}o+=lessonRow(l)});return o}
 function setL(id,p){const l=S.lessons.find(x=>x.id===id);save("lessons",{...l,...p});toast("Сохранено ✓")}
 const monthLessons=(y,m)=>S.lessons.filter(l=>l.date.startsWith(y+"-"+pad(m+1)));
 function sums(ls){let e=0,d=0,p=0,n=0;ls.forEach(l=>{if(l.status==="done"){n++;l.paid?e+=+l.amount:d+=+l.amount}else if(l.status==="planned")p+=+l.amount});return{e,d,p,n}}
 
 /* ---------- страницы ---------- */
+function nextCard(){const n=new Date(),nowS=ds(n)+" "+pad(n.getHours())+":"+pad(n.getMinutes());
+const l=S.lessons.filter(x=>x.status==="planned"&&(x.date+" "+x.time)>=nowS).sort(byTime)[0];if(!l)return"";
+const s=stu(l.studentId)||{name:"—"},sb=subj(l.subjectId),mt=l.meet&&/^https:\/\//.test(l.meet),diff=Math.round((new Date(l.date+"T"+l.time)-n)/60000);
+const when=l.date===ds(n)?(diff<60?"через "+Math.max(diff,0)+" мин":"сегодня через "+Math.floor(diff/60)+" ч "+diff%60+" мин"):dsh(l.date)+", "+l.time;
+return `<div class="next"><div><span class="m">Следующее занятие</span><div class="nt">${esc(s.name)}</div><div class="m">${when}${sb?" · "+esc(sb.name):""}</div></div><div class="row" style="margin:0">${mt?`<a class="btn meet" href="${esc(l.meet)}" target="_blank" rel="noopener">▶ Войти в Meet</a>`:""}<button class="btn alt" onclick="editLesson('${l.id}')">Открыть</button></div></div>`}
+function setTheme(v){try{localStorage.setItem("theme",v)}catch(e){}document.documentElement.dataset.theme=v}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
 function vHome(){const s=sums(monthLessons(now.getFullYear(),now.getMonth())),debt=sums(S.lessons).d;
 const td=S.lessons.filter(l=>l.date===today&&l.status!=="cancel").sort(byTime),nx=S.lessons.filter(l=>l.date>today&&l.status==="planned").sort(byTime).slice(0,6);
 const start=!S.students.length?`<div class="card"><h2>Давайте начнём 🌱</h2><p class="m">1. Добавьте предметы · 2. Добавьте учеников · 3. Записывайте занятия и прикрепляйте документы.</p><div class="row"><button class="btn" onclick="view='subjects';render()">Добавить предметы</button><button class="btn alt" onclick="editStudent()">Добавить ученика</button></div></div>`:"";
-return `${start}<div class="stats"><div class="st g"><i>✦</i><b>${money(s.e)}</b><span>Получено в этом месяце</span></div><div class="st"><i>◷</i><b>${money(s.p)}</b><span>Ожидается</span></div>
+return `${start}${nextCard()}<div class="stats"><div class="st g"><i>✦</i><b>${money(s.e)}</b><span>Получено в этом месяце</span></div><div class="st"><i>◷</i><b>${money(s.p)}</b><span>Ожидается</span></div>
 <div class="st r" onclick="view='money';render()"><i>◈</i><b>${money(debt)}</b><span>Долги учеников</span></div><div class="st"><i>✓</i><b>${s.n}</b><span>Проведено в месяце</span></div><div class="st"><i>☺</i><b>${S.students.filter(x=>x.active!==false).length}</b><span>Учеников</span></div></div>
 <div class="card"><div class="row"><h2 class="sp" style="margin:0">Сегодня</h2><button class="btn" onclick="editLesson(null,'${today}')">+ Занятие</button></div>${td.length?td.map(l=>lessonRow(l)).join(""):'<div class="empty">Сегодня занятий нет — можно отдохнуть 🌿</div>'}</div>
-<div class="card"><h2>Ближайшие занятия</h2>${nx.length?nx.map(l=>lessonRow(l,1)).join(""):'<div class="empty">Нет запланированных занятий</div>'}</div>`}
+<div class="card"><h2>Ближайшие занятия</h2>${nx.length?grp(nx):'<div class="empty">Нет запланированных занятий</div>'}</div>`}
 
-function vCal(){const off=(new Date(cal.y,cal.m,1).getDay()+6)%7,dim=new Date(cal.y,cal.m+1,0).getDate();let c="";
+function vMonth(){const off=(new Date(cal.y,cal.m,1).getDay()+6)%7,dim=new Date(cal.y,cal.m+1,0).getDate();let c="";
 ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(d=>c+=`<div class="h">${d}</div>`);
 for(let i=0;i<off+dim;i++){if(i<off){c+="<div></div>";continue}const d=i-off+1,k=cal.y+"-"+pad(cal.m+1)+"-"+pad(d),ls=S.lessons.filter(l=>l.date===k&&l.status!=="cancel").sort(byTime);
 c+=`<div class="day ${k===today?"t":""} ${k===cal.sel?"s":""}" onclick="cal.sel='${k}';render()"><b>${d}</b>${ls.slice(0,3).map(l=>`<span class="ev" style="background:${esc(color(l.subjectId))}">${esc(l.time)} ${esc((stu(l.studentId)||{}).name||"")}</span>`).join("")}${ls.length>3?`<span class="m">+${ls.length-3}</span>`:""}${ls.length&&window.innerWidth<=800?`<span class="m">● ${ls.length}</span>`:""}</div>`}
 const dd=S.lessons.filter(l=>l.date===cal.sel).sort(byTime);
 return `<div class="card"><div class="row"><button class="btn alt" onclick="cm(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${MON[cal.m]} ${cal.y}</h2><button class="btn alt" onclick="cal.y=now.getFullYear();cal.m=now.getMonth();cal.sel=today;render()">Сегодня</button><button class="btn alt" onclick="cm(1)">→</button></div><div class="cal">${c}</div></div>
 <div class="card"><div class="row"><h2 class="sp" style="margin:0;text-transform:capitalize">${dl(cal.sel)}</h2><button class="btn" onclick="editLesson(null,'${cal.sel}')">+ Записать занятие</button></div>${dd.length?dd.map(l=>lessonRow(l)).join(""):'<div class="empty">В этот день занятий нет</div>'}</div>`}
+function vCal(){return `<div class="seg"><button class="${cal.mode==="week"?"on":""}" onclick="cal.mode='week';render()">Неделя</button><button class="${cal.mode!=="week"?"on":""}" onclick="cal.mode='month';render()">Месяц</button></div>`+(cal.mode==="week"?vWeek():vMonth())}
+function wm(n){const x=new Date(cal.sel+"T12:00");x.setDate(x.getDate()+7*n);cal.sel=ds(x);cal.y=x.getFullYear();cal.m=x.getMonth();render()}
+function vWeek(){const d0=new Date(cal.sel+"T12:00"),st=new Date(d0);st.setDate(d0.getDate()-(d0.getDay()+6)%7);
+const days=[...Array(7)].map((_,i)=>{const x=new Date(st);x.setDate(st.getDate()+i);return ds(x)});
+return `<div class="card"><div class="row"><button class="btn alt" onclick="wm(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${dsh(days[0])} — ${dsh(days[6])}</h2><button class="btn alt" onclick="cal.sel=today;cal.y=now.getFullYear();cal.m=now.getMonth();render()">Сегодня</button><button class="btn alt" onclick="wm(1)">→</button></div>
+<div class="week">${days.map(k=>{const ls=S.lessons.filter(l=>l.date===k&&l.status!=="cancel").sort(byTime);
+return `<div class="wd ${k===today?"t":""}"><div class="wh" onclick="editLesson(null,'${k}')"><span>${dsh(k)}</span><i>+</i></div>${ls.map(l=>`<div class="wl" style="border-left-color:${esc(color(l.subjectId))}" onclick="editLesson('${l.id}')"><b>${esc(l.time)}</b> ${esc((stu(l.studentId)||{}).name||"")}${l.meet?" ▶":""}${l.status==="done"?" ✓":""}</div>`).join("")||'<div class="m we">свободно</div>'}</div>`}).join("")}</div></div>`}
 function cm(d){cal.m+=d;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render()}
 
-function vLessons(){const ls=S.lessons.filter(l=>(!lf.st||l.studentId===lf.st)&&(!lf.unpaid||(l.status==="done"&&!l.paid))).sort((a,b)=>byTime(b,a));
-return `<div class="card"><div class="row"><select class="sp" onchange="lf.st=this.value;render()"><option value="">Все ученики</option>${S.students.map(s=>`<option value="${s.id}" ${lf.st===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select><button class="btn" onclick="editLesson()">+ Занятие</button></div>
-<label class="c" style="margin:0 0 8px"><input type="checkbox" ${lf.unpaid?"checked":""} onchange="lf.unpaid=this.checked;render()">Только неоплаченные</label>${ls.length?ls.map(l=>lessonRow(l,1)).join(""):'<div class="empty">Занятий пока нет</div>'}</div>`}
+function vLessons(){const ls=S.lessons.filter(l=>(!lf.st||l.studentId===lf.st)&&(!lf.unpaid||(l.status==="done"&&!l.paid))&&(!lf.when||(lf.when==="future"?l.date>=today:l.date<today))).sort((a,b)=>lf.when==="future"?byTime(a,b):byTime(b,a));
+return `<div class="card"><div class="row"><select class="sp" onchange="lf.st=this.value;render()"><option value="">Все ученики</option>${S.students.map(s=>`<option value="${s.id}" ${lf.st===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select><select style="width:auto" onchange="lf.when=this.value;render()"><option value="">Все даты</option><option value="future" ${lf.when==="future"?"selected":""}>Предстоящие</option><option value="past" ${lf.when==="past"?"selected":""}>Прошедшие</option></select><button class="btn" onclick="editLesson()">+ Занятие</button></div>
+<label class="c" style="margin:0 0 8px"><input type="checkbox" ${lf.unpaid?"checked":""} onchange="lf.unpaid=this.checked;render()">Только неоплаченные</label>${ls.length?grp(ls):'<div class="empty">Занятий пока нет</div>'}</div>`}
 
 function stuList(){const q=sf.q.toLowerCase(),a=S.students.filter(s=>(!q||(s.name+" "+(s.parent||"")+" "+(s.phone||"")).toLowerCase().includes(q))&&(!sf.sub||s.subjectId===sf.sub)).sort((a,b)=>(b.active!==false)-(a.active!==false)||a.name.localeCompare(b.name));
 return a.length?a.map(s=>{const sm=sums(S.lessons.filter(l=>l.studentId===s.id)),sb=subj(s.subjectId),nf=S.files.filter(f=>f.studentId===s.id).length;
@@ -192,75 +252,106 @@ return `<div class="card"><div class="row"><button class="btn alt" onclick="fmv(
 <div class="stats"><div class="st g"><b>${money(s.e)}</b><span>Получено</span></div><div class="st r"><b>${money(s.d)}</b><span>Проведено, не оплачено</span></div><div class="st"><b>${money(s.p)}</b><span>Запланировано</span></div><div class="st"><b>${s.n}</b><span>Проведено занятий</span></div></div>
 <h3>Доход за 6 месяцев</h3><div class="bars">${bars.map(b=>`<div class="bar ${b.cur?"cur":""}"><b>${b.e?Math.round(b.e):""}</b><div class="fill" style="height:${b.e/mx*80}%"></div><span>${MON[b.m].slice(0,3)}</span></div>`).join("")}</div>
 <h3>По ученикам</h3>${Object.keys(by).length?Object.entries(by).map(([id,v])=>`<div class="li"><div class="bd"><b>${esc((stu(id)||{name:"—"}).name)}</b></div><div class="rt">${v.n} зан. · ${money(v.e)}${v.d?`<div class="debt">долг ${money(v.d)}</div>`:""}</div></div>`).join(""):'<div class="empty">Нет проведённых занятий</div>'}</div>
-<div class="card"><h2>Неоплаченные занятия</h2>${debts.length?debts.map(l=>lessonRow(l,1)).join(""):'<div class="empty">Долгов нет 🎉</div>'}</div>`}
+<div class="card"><h2>Неоплаченные занятия</h2>${debts.length?grp(debts):'<div class="empty">Долгов нет 🎉</div>'}</div>`}
 function fmv(d){fm.m+=d;if(fm.m<0){fm.m=11;fm.y--}if(fm.m>11){fm.m=0;fm.y++}render()}
 
+function gCard(){let b;
+if(GG.connected)b=`<p>Подключён аккаунт <b>${esc(GG.email||"Google")}</b>. При записи занятия поставьте галочку — встреча Google Meet появится в вашем календаре, а ученик получит приглашение на почту.</p><div class="row"><button class="btn del" onclick="gOff()">Отключить Google</button></div>`;
+else if(GG.configured)b=`<p>Ключ доступа сохранён. Осталось войти в свой Google-аккаунт.</p><div class="row"><a class="btn" href="/api/google/connect">Подключить Google-аккаунт</a><button class="btn alt sm" onclick="GG.configured=false;render()">Ввести другой ключ</button></div>`;
+else b=`<p class="m">Один раз нужно создать бесплатный «ключ доступа» в Google и вставить его сюда. Инструкция ниже.</p><label>Client ID</label><input id="g_id" autocomplete="off"><label>Client Secret</label><input id="g_sec" type="password" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn" onclick="gSaveCfg()">Сохранить ключ</button></div>`;
+const help=GG.connected?"":`<details class="help"><summary>Как получить ключ (пошагово)</summary><ol>
+<li>Откройте <b>console.cloud.google.com</b>, войдите в свой Google-аккаунт и создайте проект (выбор проекта вверху, затем «Новый проект»).</li>
+<li>Меню «API и сервисы», затем «Библиотека»: найдите <b>Google Calendar API</b> и нажмите «Включить».</li>
+<li>«Экран согласия OAuth» (в новой версии «Google Auth Platform»): тип пользователей <b>Внешний</b>, название приложения любое, ваша почта. Добавьте свою почту в «Тестовые пользователи». Затем опубликуйте приложение («В производстве»), иначе доступ будет слетать раз в 7 дней.</li>
+<li>«Учётные данные», затем «Создать учётные данные», «Идентификатор клиента OAuth», тип <b>Веб-приложение</b>. В «Разрешённые URI перенаправления» вставьте: <b>${esc(GG.redirect)}</b></li>
+<li>Скопируйте Client ID и Client Secret в поля выше, нажмите «Сохранить ключ», затем «Подключить Google-аккаунт».</li>
+<li>Google предупредит, что приложение не проверено. Нажмите «Дополнительно», затем «Перейти на страницу…» и разрешите доступ к календарю. Это ваше собственное приложение, так и должно быть.</li></ol><div class="m">Названия пунктов в Google могут немного отличаться.</div></details>`;
+return `<div class="card"><h2>Google Календарь и Meet</h2>${b}${help}</div>`}
+async function gSaveCfg(){try{await api("POST","/api/google/config",{client_id:$("#g_id").value,client_secret:$("#g_sec").value});Object.assign(GG,await api("GET","/api/google/status"));toast("Ключ сохранён ✓");render()}catch(e){alert(e.message)}}
+async function gOff(){if(!confirm("Отключить Google? Уже созданные встречи останутся в календаре."))return;try{await api("POST","/api/google/disconnect",{});GG.connected=false;GG.email="";render()}catch(e){alert(e.message)}}
 function vSubjects(){const pre=["Математика","Русский язык","Белорусский язык","Английский язык","Физика","Химия","Биология","История","Информатика"].filter(n=>!S.subjects.some(s=>s.name===n));
 return `<div class="card"><div class="row"><h2 class="sp" style="margin:0">Предметы</h2><button class="btn" onclick="editSubject()">+ Свой предмет</button></div>
 ${pre.length?`<div class="chips" style="flex-wrap:wrap;margin-bottom:10px">${pre.map(n=>`<button class="chip" onclick="save('subjects',{name:'${n}',color:PAL[S.subjects.length%PAL.length]})">+ ${n}</button>`).join("")}</div>`:""}
 ${S.subjects.map(s=>`<div class="li"><div class="bd">${tag(s)} <span class="m">учеников: ${S.students.filter(x=>x.subjectId===s.id).length}</span></div><button class="btn alt sm" onclick="editSubject('${s.id}')">Изменить</button></div>`).join("")||'<div class="empty">Нажмите на нужные предметы выше</div>'}</div>
+${gCard()}
 <div class="card"><h2>Настройки</h2><label style="margin-top:0">Валюта</label><select onchange="save('settings',{id:'main',cur:this.value});toast('Валюта изменена')">${["Br","zł","₽","$","€","₴","₸"].map(c=>`<option ${cur()===c?"selected":""}>${c}</option>`).join("")}</select>
+<label>Оформление</label><select onchange="setTheme(this.value)"><option value="light" ${document.documentElement.dataset.theme==="light"?"selected":""}>Светлое</option><option value="dark" ${document.documentElement.dataset.theme==="dark"?"selected":""}>Тёмное</option><option value="auto" ${document.documentElement.dataset.theme==="auto"?"selected":""}>Как на устройстве</option></select>
 <div class="row" style="margin-top:16px"><a class="btn alt" href="/api/export" download="tutor-backup.json">⬇️ Резервная копия данных</a><button class="btn del" onclick="logout()">Выйти из аккаунта</button></div><div class="m">Вы вошли как ${esc(me)}. Документы хранятся в папке data/files рядом с программой.</div></div>`}
 
 /* ---------- формы ---------- */
 const subjOpts=sel=>`<option value="">— без предмета —</option>`+S.subjects.map(s=>`<option value="${s.id}" ${sel===s.id?"selected":""}>${esc(s.name)}</option>`).join("");
-const telA=p=>p?`<a href="tel:${esc(p.replace(/[^+\d]/g,""))}" style="color:var(--gr);font-weight:600">${esc(p)}</a>`:"";
+const telA=p=>p?`<a href="tel:${esc(p.replace(/[^+\d]/g,""))}" class="lnk">${esc(p)}</a>`:"";
+const mailA=e=>e?`<a href="mailto:${esc(e)}" class="lnk">${esc(e)}</a>`:"";
 function card(id){const s=stu(id);if(!s)return;const sb=subj(s.subjectId),ls=S.lessons.filter(l=>l.studentId===id).sort((a,b)=>byTime(b,a)),sm=sums(ls);
 modal(`<div class="mh">${av(s.name)}<div class="sp"><h2>${esc(s.name)}</h2><div class="m">${sb?tag(sb):""} ${esc(s.grade||"")}${s.active===false?" · в архиве":""}</div></div><button class="x" onclick="close_()">✕</button></div>
-<div class="m" style="line-height:1.8">${s.phone?"📞 "+telA(s.phone)+"<br>":""}${s.parent||s.pphone?"👪 "+esc(s.parent||"Родитель")+" "+telA(s.pphone)+"<br>":""}${s.notes?"📝 "+esc(s.notes):""}</div>
+<div class="m" style="line-height:1.9">${s.phone?"📞 "+telA(s.phone)+"<br>":""}${s.email?"✉ "+mailA(s.email)+"<br>":""}${s.parent||s.pphone?"👪 "+esc(s.parent||"Родитель")+" "+telA(s.pphone)+"<br>":""}${s.notes?"📝 "+esc(s.notes):""}</div>
 <div class="mini"><div><span class="m">Ставка</span><b>${money(s.rate)}</b></div><div><span class="m">Проведено</span><b>${sm.n}</b></div><div><span class="m">Оплачено</span><b class="ok">${money(sm.e)}</b></div><div><span class="m">Долг</span><b class="${sm.d?"debt":""}">${money(sm.d)}</b></div></div>
 <div class="row"><button class="btn" onclick="editLesson(null,'${today}','${id}')">+ Занятие</button><button class="btn alt" onclick="editStudent('${id}')">✏️ Изменить</button></div>
-<h3>📎 Документы ученика</h3>${fbox(id,"")}<h3>История занятий</h3>${ls.length?ls.slice(0,15).map(l=>lessonRow(l,1)).join(""):'<div class="empty">Занятий ещё не было</div>'}`)}
+<h3>📎 Документы ученика</h3>${fbox(id,"")}<h3>История занятий</h3>${ls.length?grp(ls.slice(0,15)):'<div class="empty">Занятий ещё не было</div>'}`)}
 function editStudent(id){const s=stu(id)||{name:"",rate:"",active:true};
 modal(`${mh(id?"Ученик":"Новый ученик")}<label>Имя и фамилия</label><input id="f_n" value="${esc(s.name)}">
 <div class="f2"><div><label>Предмет</label><select id="f_s">${subjOpts(s.subjectId)}</select></div><div><label>Класс / уровень</label><input id="f_g" value="${esc(s.grade)}"></div>
-<div><label>Телефон ученика</label><input id="f_p" type="tel" value="${esc(s.phone)}"></div><div><label>Ставка за занятие, ${cur()}</label><input id="f_r" type="number" min="0" value="${esc(s.rate)}"></div>
-<div><label>Родитель</label><input id="f_pa" value="${esc(s.parent)}"></div><div><label>Телефон родителя</label><input id="f_pp" type="tel" value="${esc(s.pphone)}"></div></div>
+<div><label>Телефон ученика</label><input id="f_p" type="tel" value="${esc(s.phone)}"></div><div><label>Ставка за занятие, ${cur()}</label><input id="f_r" type="number" min="0" value="${esc(s.rate)}"></div></div>
+<label>Email ученика (для приглашений в Google Meet)</label><input id="f_em" type="email" value="${esc(s.email)}" placeholder="name@gmail.com">
+<div class="f2"><div><label>Родитель</label><input id="f_pa" value="${esc(s.parent)}"></div><div><label>Телефон родителя</label><input id="f_pp" type="tel" value="${esc(s.pphone)}"></div></div>
 <label>Заметки (цели, особенности, соцсети…)</label><textarea id="f_no" rows="3">${esc(s.notes)}</textarea>
 <label class="c"><input id="f_a" type="checkbox" ${s.active!==false?"checked":""}>Занимается сейчас (иначе — в архив)</label>
-<div class="row" style="margin-top:16px"><button class="btn" onclick="saveStudent('${id||""}')">Сохранить</button><button class="btn alt" onclick="${id?`card('${id}')`:"close_()"}">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="rmStudent('${id}')">Удалить</button>`:""}</div>`)}
+<div class="row mf"><button class="btn" onclick="saveStudent('${id||""}')">Сохранить</button><button class="btn alt" onclick="${id?`card('${id}')`:"close_()"}">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="rmStudent('${id}')">Удалить</button>`:""}</div>`)}
 function saveStudent(id){const n=$("#f_n").value.trim();if(!n)return alert("Введите имя");const nid=id||uid();
-save("students",{id:nid,name:n,subjectId:$("#f_s").value,grade:$("#f_g").value,phone:$("#f_p").value,rate:+$("#f_r").value||0,parent:$("#f_pa").value,pphone:$("#f_pp").value,notes:$("#f_no").value,active:$("#f_a").checked});toast("Сохранено ✓");card(nid)}
-function rmStudent(id){if(!confirm("Удалить ученика вместе со всеми его занятиями и документами? Это нельзя отменить."))return;S.lessons.filter(l=>l.studentId===id).forEach(l=>del("lessons",l.id));del("students",id);close_()}
+save("students",{id:nid,name:n,subjectId:$("#f_s").value,grade:$("#f_g").value,phone:$("#f_p").value,email:$("#f_em").value.trim(),rate:+$("#f_r").value||0,parent:$("#f_pa").value,pphone:$("#f_pp").value,notes:$("#f_no").value,active:$("#f_a").checked});toast("Сохранено ✓");card(nid)}
+function rmStudent(id){if(!confirm("Удалить ученика вместе со всеми его занятиями и документами? Это нельзя отменить."))return;S.lessons.filter(l=>l.studentId===id).forEach(l=>{if(l.eventId&&GG.connected)api("DELETE","/api/google/event/"+l.eventId).catch(()=>{});del("lessons",l.id)});del("students",id);close_()}
 function editSubject(id){const s=subj(id)||{name:"",color:PAL[S.subjects.length%PAL.length]};
 modal(`${mh(id?"Предмет":"Новый предмет")}<label>Название</label><input id="f_n" value="${esc(s.name)}"><label>Цвет</label><input id="f_c" type="color" value="${esc(s.color)}" style="height:44px;padding:3px">
-<div class="row" style="margin-top:16px"><button class="btn" onclick="saveSubject('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="if(confirm('Удалить предмет?')){del('subjects','${id}');close_()}">Удалить</button>`:""}</div>`)}
+<div class="row mf"><button class="btn" onclick="saveSubject('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="if(confirm('Удалить предмет?')){del('subjects','${id}');close_()}">Удалить</button>`:""}</div>`)}
 function saveSubject(id){const n=$("#f_n").value.trim();if(!n)return alert("Введите название");save("subjects",{id:id||undefined,name:n,color:$("#f_c").value});close_();toast("Сохранено ✓")}
 function editLesson(id,date,sid){if(!S.students.length){close_();view="students";render();return toast("Сначала добавьте ученика")}
-const ex=S.lessons.find(x=>x.id===id),s0=stu(sid)||S.students[0],l=ex||{studentId:s0.id,subjectId:s0.subjectId,amount:s0.rate,date:date||today,time:"16:00",dur:60,status:"planned",paid:false,notes:""};
+const ex=S.lessons.find(x=>x.id===id),s0=stu(sid)||S.students[0],l=ex||{studentId:s0.id,subjectId:s0.subjectId,amount:s0.rate,date:date||today,time:"16:00",dur:60,status:"planned",paid:false,notes:""},cs=stu(l.studentId)||s0;
+const gsec=GG.connected?(l.eventId?`<div class="gbox">Встреча в Google Календаре создана${l.meet?` · <a class="lnk" href="${esc(l.meet)}" target="_blank" rel="noopener">ссылка Meet</a>`:""}. Если измените дату, время или поставите «Отменено», событие обновится само.</div>`:`<label class="c gbox"><input id="f_g" type="checkbox" ${id?"":"checked"}>Создать встречу Google Meet в календаре и пригласить ученика по email</label>`):`<div class="gbox m">Чтобы встречи Google Meet создавались сами, подключите Google в «Настройках».</div>`;
 modal(`${mh(id?"Занятие":"Новое занятие")}<label>Ученик</label><select id="f_st" onchange="pickStu()">${S.students.map(s=>`<option value="${s.id}" ${l.studentId===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select>
+<label>Email ученика (для приглашения)</label><input id="f_em" type="email" value="${esc(cs.email)}" placeholder="name@gmail.com">
 <div class="f2"><div><label>Дата</label><input id="f_d" type="date" value="${l.date}"></div><div><label>Время начала</label><input id="f_t" type="time" value="${esc(l.time)}"></div>
 <div><label>Длительность, мин</label><input id="f_du" type="number" min="0" value="${esc(l.dur)}"><div class="chips">${[30,45,60,90].map(n=>`<button type="button" class="chip" onclick="$('#f_du').value=${n}">${n}</button>`).join("")}</div></div>
 <div><label>Сумма, ${cur()}</label><input id="f_am" type="number" min="0" value="${esc(l.amount)}"></div>
 <div><label>Предмет</label><select id="f_s">${subjOpts(l.subjectId)}</select></div><div><label>Статус</label><select id="f_sta">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${l.status===k?"selected":""}>${v}</option>`).join("")}</select></div></div>
 <label class="c"><input id="f_pd" type="checkbox" ${l.paid?"checked":""}>Оплачено</label>
 ${id?"":`<label>Повторять</label><select id="f_rp"><option value="1">Не повторять</option><option value="4">Каждую неделю — 4 раза</option><option value="8">Каждую неделю — 8 раз</option><option value="12">Каждую неделю — 12 раз</option></select>`}
+${gsec}
 <label>Тема / домашнее задание / заметка</label><textarea id="f_no" rows="3">${esc(l.notes)}</textarea>
 <h3>📎 Документы к занятию</h3>${id?fbox(l.studentId,id):'<div class="m">Сохраните занятие, и здесь можно будет прикрепить документы.</div>'}
-<div class="row" style="margin-top:16px"><button class="btn" onclick="saveLesson('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="if(confirm('Удалить занятие?')){del('lessons','${id}');close_()}">Удалить</button>`:""}</div>`)}
-function pickStu(){const s=stu($("#f_st").value);$("#f_s").value=s.subjectId||"";$("#f_am").value=s.rate||""}
-function saveLesson(id){const d=$("#f_d").value,t=$("#f_t").value;if(!d||!t)return alert("Укажите дату и время");
-const b={studentId:$("#f_st").value,subjectId:$("#f_s").value,amount:+$("#f_am").value||0,time:t,dur:+$("#f_du").value||0,status:$("#f_sta").value,paid:$("#f_pd").checked,notes:$("#f_no").value},n=id?1:+($("#f_rp")&&$("#f_rp").value)||1;
+<div class="row mf"><button class="btn" onclick="saveLesson('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="rmLesson('${id}')">Удалить</button>`:""}</div>`)}
+function pickStu(){const s=stu($("#f_st").value);$("#f_s").value=s.subjectId||"";$("#f_am").value=s.rate||"";$("#f_em").value=s.email||""}
+async function rmLesson(id){if(!confirm("Удалить занятие?"))return;const l=S.lessons.find(x=>x.id===id);if(l&&l.eventId&&GG.connected){try{await api("DELETE","/api/google/event/"+l.eventId)}catch(e){}}del("lessons",id);close_()}
+async function saveLesson(id){const d=$("#f_d").value,t=$("#f_t").value;if(!d||!t)return alert("Укажите дату и время");
+const sid=$("#f_st").value,stx=stu(sid),em=$("#f_em").value.trim(),old=S.lessons.find(x=>x.id===id)||{};
+const b={studentId:sid,subjectId:$("#f_s").value,amount:+$("#f_am").value||0,time:t,dur:+$("#f_du").value||0,status:$("#f_sta").value,paid:$("#f_pd").checked,notes:$("#f_no").value},n=id?1:+($("#f_rp")&&$("#f_rp").value)||1;
 if(b.status!=="cancel"&&S.lessons.some(x=>x.id!==id&&x.date===d&&x.time===t&&x.status!=="cancel")&&!confirm("В это время уже есть другое занятие. Всё равно записать?"))return;
-for(let i=0;i<n;i++){const x=new Date(d+"T12:00");x.setDate(x.getDate()+7*i);save("lessons",{...b,...(i?{paid:false,status:"planned"}:{}),id:i?undefined:id,date:ds(x)})}
-cal.sel=d;close_();toast(n>1?"Записано занятий: "+n:"Сохранено ✓")}
+const wantG=GG.connected&&b.status!=="cancel"&&(!!old.eventId||!!($("#f_g")&&$("#f_g").checked));
+if(wantG&&!em&&!confirm("Email ученика не указан: приглашение ему не уйдёт, но встреча появится в вашем календаре. Продолжить?"))return;
+if(stx&&em!==(stx.email||""))save("students",{...stx,email:em});
+const sb=subj(b.subjectId),errs=[],btn=document.querySelector("#box .mf .btn");if(btn){btn.disabled=true;btn.textContent="Сохраняю…"}
+for(let i=0;i<n;i++){const x=new Date(d+"T12:00");x.setDate(x.getDate()+7*i);
+const rec={...b,...(i?{paid:false,status:"planned"}:{}),id:i?uid():(id||uid()),date:ds(x)};if(i===0){rec.eventId=old.eventId||"";rec.meet=old.meet||""}
+if(rec.status==="cancel"&&rec.eventId){try{await api("DELETE","/api/google/event/"+rec.eventId)}catch(e){errs.push(e.message)}rec.eventId="";rec.meet=""}
+else if(wantG){try{const r=await api("POST","/api/google/event",{eventId:rec.eventId,addMeet:!!rec.eventId&&!rec.meet,date:rec.date,time:rec.time,dur:rec.dur||60,tz,summary:(sb?"Занятие: "+sb.name:"Занятие")+" — "+(stx?stx.name:""),description:rec.notes||"",email:em});rec.eventId=r.eventId||"";rec.meet=r.meetLink||rec.meet||""}catch(e){errs.push(e.message)}}
+save("lessons",rec)}
+cal.sel=d;close_();toast(n>1?"Записано занятий: "+n:"Сохранено ✓");if(errs.length)alert("Занятие сохранено, но с Google возникла проблема:\n"+errs[0])}
 
 /* ---------- каркас ---------- */
 const NAV=[["home","⌂","Главная"],["cal","▦","Календарь"],["lessons","☰","Занятия"],["students","☺","Ученики"],["docs","❏","Документы"],["money","◎","Финансы"],["subjects","✻","Настройки"]];
 const VIEWS={home:vHome,cal:vCal,lessons:vLessons,students:vStudents,docs:vDocs,money:vMoney,subjects:vSubjects};
 const TITLE={cal:"Календарь",lessons:"Занятия",students:"Ученики",docs:"Документы",money:"Финансы",subjects:"Предметы и настройки"};
-function render(){$("#nav").innerHTML=NAV.map(([k,i,n])=>`<button class="${view===k?"on":""}" onclick="view='${k}';render();scrollTo(0,0)"><i>${i}</i>${n}</button>`).join("");if(!db)return;
+function render(){$("#nav").innerHTML=NAV.map(([k,i,n])=>`<button class="${view===k?"on":""}" onclick="view='${k}';render();scrollTo(0,0)"><i>${i}</i>${n}</button>`).join("");$("#fab").style.display=db?"flex":"none";if(!db)return;
 const h=now.getHours(),g=h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер";
 const tn=S.lessons.filter(l=>l.date===today&&l.status!=="cancel").length;
 $("#app").innerHTML=(view==="home"?`<div class="hero"><small>Добро пожаловать,</small><h1>${g}</h1><p>${dl(today)}</p><span class="hn">${tn?"Занятий сегодня: "+tn:"Сегодня свободный день"}</span></div>`:`<div class="ph"><h1>${TITLE[view]}</h1></div>`)+VIEWS[view]()}
-function showLogin(reg,can,first){db=null;$("#side").style.display="none";
+function showLogin(reg,can,first){db=null;$("#side").style.display="none";$("#fab").style.display="none";
 $("#app").innerHTML=`<div class="auth"><div class="logo"><i>✦</i><span>Кабинет</span><small>репетитора</small></div><div class="card"><h2>${reg?(first?"Создайте свой аккаунт":"Новый аккаунт"):"Вход"}</h2>${first?'<div class="m">Первый запуск. Придумайте логин и пароль: по ним вы будете входить.</div>':""}
 <label>Логин</label><input id="l_u" autocomplete="username" autocapitalize="none"><label>Пароль (от 6 символов)</label><input id="l_p" type="password" autocomplete="${reg?"new-password":"current-password"}" onkeydown="if(event.key==='Enter')doAuth(${reg})">
 <div class="row" style="margin-top:16px"><button class="btn" onclick="doAuth(${reg})">${reg?"Создать аккаунт":"Войти"}</button>${can&&!first?`<button class="btn alt" onclick="showLogin(${!reg},true,false)">${reg?"У меня есть аккаунт":"Создать аккаунт"}</button>`:""}</div><div id="l_e" class="debt"></div></div></div>`}
 async function doAuth(reg){try{await api("POST",reg?"/api/register":"/api/login",{login:$("#l_u").value,password:$("#l_p").value});boot()}catch(e){$("#l_e").textContent=e.message}}
 async function logout(){try{await api("POST","/api/logout")}catch(e){}close_();db=null;Object.keys(S).forEach(k=>S[k]=[]);boot()}
-async function boot(){try{const m=await api("GET","/api/me"),d=await api("GET","/api/data"),f=await api("GET","/api/files");
-["subjects","students","lessons","settings"].forEach(k=>S[k]=d[k]||[]);S.files=f.files||[];me=m.login;db=true;$("#side").style.display="";$("#who").textContent="👤 "+me;view="home";render()}
+async function boot(){try{const m=await api("GET","/api/me"),d=await api("GET","/api/data"),f=await api("GET","/api/files");Object.assign(GG,await api("GET","/api/google/status").catch(()=>({})));
+["subjects","students","lessons","settings"].forEach(k=>S[k]=d[k]||[]);S.files=f.files||[];me=m.login;db=true;$("#side").style.display="";$("#who").textContent="👤 "+me;view="home";const gp=new URLSearchParams(location.search).get("g");if(gp){view="subjects";history.replaceState(null,"","/");setTimeout(()=>toast(gp==="ok"?"Google подключён ✓":"Не удалось подключить Google"),300)}render()}
 catch(e){if(e.status===401)showLogin(!!e.data.noUsers,!!e.data.canRegister,!!e.data.noUsers);else $("#app").innerHTML='<div class="card empty">Нет связи с сервером: '+esc(e.message)+'</div>'}}
 render();boot();
 </script></body></html>
