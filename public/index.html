@@ -135,9 +135,40 @@ main{padding-top:26px}
 #fab:hover{transform:scale(1.07)}
 @media(max-width:800px){#side{background:var(--card);border-top:1px solid var(--line)}#nav button{color:var(--mut)}#nav button.on{color:var(--gr)}
 .week{grid-template-columns:1fr}.wd{min-height:0}#fab{right:16px;bottom:88px;width:54px;height:54px}.hero h1{font-size:28px}.next .nt{font-size:22px}}
+/* v4: сетка недели, плашки, плавность */
+.tg{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);margin-top:8px}
+.tl{width:52px;flex:none;border-right:1px solid var(--line);background:var(--card)}
+.tl .hr{position:relative}.tl .hr span{position:absolute;top:-8px;right:8px;font-size:11px;color:var(--mut)}.tl .hr:first-of-type span{top:2px}
+.dc{flex:1;min-width:0;border-right:1px solid var(--line)}.dc:last-child{border-right:0}
+.dhd{height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--br);border-bottom:1px solid var(--line);cursor:pointer;background:var(--card)}
+.dhd:hover{background:var(--sand)}.dc.t .dhd{background:var(--wine);color:#fbf1d8}
+.dbody{position:relative;cursor:cell;background-image:linear-gradient(var(--line) 1px,transparent 1px)}
+.ev2{position:absolute;left:3px;right:3px;border-radius:9px;border-left:4px solid var(--br);box-shadow:0 1px 5px rgba(60,45,20,.16);padding:3px 7px;font-size:12px;line-height:1.25;overflow:hidden;cursor:pointer;z-index:1;transition:.12s}
+.ev2:hover{box-shadow:0 4px 14px rgba(60,45,20,.25);z-index:3}.ev2.done{opacity:.72}
+.nowl{position:absolute;left:0;right:0;height:2px;background:var(--wine);z-index:2;pointer-events:none}.nowl::before{content:"";position:absolute;left:-1px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--wine)}
+.strip{display:flex;gap:6px;margin:12px 0}
+.sd{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:7px 0 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);text-transform:capitalize}
+.sd b{font-size:17px;color:var(--ink);font-family:var(--fh)}.sd i{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:2px}
+.sd.t b{color:var(--wine)}.sd.on{background:var(--wine);border-color:var(--wine);color:#fbf1d8}.sd.on b{color:#fbf1d8}.sd.on i{background:#fbf1d8}
+.pill{display:inline-block;padding:0 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pill.planned{background:var(--sand);color:var(--mut)}.pill.done{background:var(--grl);color:var(--gr)}.pill.cancel{background:var(--redl);color:var(--red)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#app.pg>*{animation:up .35s ease both}#app.pg>*:nth-child(2){animation-delay:.04s}#app.pg>*:nth-child(3){animation-delay:.08s}#app.pg>*:nth-child(n+4){animation-delay:.12s}
+#ov .box{animation:pop .22s ease}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--wine);border-radius:50%;margin:30vh auto;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.li.click:active,.btn:active{transform:scale(.985)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card h2{letter-spacing:.01em}
+.fl::first-letter,.cap::first-letter{text-transform:uppercase}.cap{display:inline-block}
+@media(max-width:800px){.card .row>h2.sp{font-size:19px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.row>.btn.alt{padding:8px 12px}}
+.srch{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--mut);cursor:pointer;font-size:14px}
+.srch kbd{border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;background:var(--card);font-family:inherit}
+#toast.act{pointer-events:auto}#toast button{margin-left:10px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:14px;padding:2px 12px;cursor:pointer}
+@media(max-width:800px){.srch{display:none}}
 </style></head><body>
-<div id="shell"><aside id="side"><div class="logo"><i>✦</i><span>Кабинет</span><small>репетитора</small></div><nav id="nav"></nav><div class="me" id="who"></div></aside>
-<main id="app"></main></div>
+<div id="shell"><aside id="side"><div class="logo"><i>✦</i><span>Кабинет</span><small>репетитора</small></div><button class="srch" onclick="openSearch()">⌕ Поиск <kbd>/</kbd></button><nav id="nav"></nav><div class="me" id="who"></div></aside>
+<main id="app"><div class="spin"></div></main></div>
 <div id="ov"><div class="box" id="box"></div></div><button id="fab" title="Новое занятие" onclick="editLesson(null,''+today)">+</button><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -164,6 +195,12 @@ const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const av=n=>`<span class="av" style="background:${["#6b7a4f","#6e2433","#8a5a3b","#4f6b5f","#9a7b3f","#7d4e57"][hue(n)%6]}">${esc((n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase())}</span>`;
 const sz=b=>b<1024?b+" Б":b<1048576?Math.round(b/1024)+" КБ":(b/1048576).toFixed(1)+" МБ";
 const icon=n=>{const e=(n.split(".").pop()||"").toLowerCase();return e==="pdf"?"📕":/^(docx?|odt|rtf|txt)$/.test(e)?"📘":/^(xlsx?|csv|ods)$/.test(e)?"📗":/^(pptx?|odp)$/.test(e)?"📙":/^(jpe?g|png|gif|webp|heic|bmp)$/.test(e)?"🖼️":/^(mp3|wav|m4a|ogg)$/.test(e)?"🎧":/^(mp4|mov|avi|mkv|webm)$/.test(e)?"🎬":/^(zip|rar|7z)$/.test(e)?"🗜️":"📄"};
+function openSearch(){modal(`${mh("Поиск")}<input id="sq" placeholder="Ученик, телефон, заметка, документ…" oninput="doSearch(this.value)" autocomplete="off"><div id="sr" style="margin-top:12px"></div>`);setTimeout(()=>$("#sq").focus(),60)}
+function doSearch(v){const q=v.trim().toLowerCase();if(!q){$("#sr").innerHTML="";return}
+const st=S.students.filter(x=>[x.name,x.phone,x.email,x.parent,x.pphone,x.notes].join(" ").toLowerCase().includes(q)).slice(0,6),ls=S.lessons.filter(l=>(l.notes||"").toLowerCase().includes(q)).sort((a,b)=>byTime(b,a)).slice(0,5),fs=S.files.filter(f=>f.name.toLowerCase().includes(q)).slice(0,5);
+$("#sr").innerHTML=(st.length?`<h3 style="margin-top:4px">Ученики</h3>`+st.map(x=>`<div class="li click" onclick="card('${x.id}')">${av(x.name)}<div class="bd"><b>${esc(x.name)}</b><div class="m">${esc(x.phone||x.email||"")}</div></div></div>`).join(""):"")+(ls.length?`<h3>Занятия</h3>`+ls.map(l=>`<div class="li click" onclick="editLesson('${l.id}')"><div class="bd"><b>${esc((stu(l.studentId)||{}).name||"")}</b> <span class="m">${dsh(l.date)} ${esc(l.time)}</span><div class="m">${esc(l.notes)}</div></div></div>`).join(""):"")+(fs.length?`<h3>Документы</h3>`+fs.map(f=>`<a class="li click" href="/api/file/${f.id}" target="_blank"><span class="fi">${icon(f.name)}</span><div class="bd"><b>${esc(f.name)}</b></div></a>`).join(""):"")||'<div class="empty">Ничего не найдено</div>'}
+function setSet(k,v){save("settings",{...(S.settings.find(x=>x.id==="main")||{}),id:"main",[k]:v})}
+function toastUndo(m,fn){const t=$("#toast");t.innerHTML=esc(m)+' <button onclick="window._un&&window._un();window._un=null;$(\'#toast\').className=\'\'">Отменить</button>';window._un=fn;t.className="on act";clearTimeout(toast.t);toast.t=setTimeout(()=>{t.className="";window._un=null},7000)}
 function toast(m){const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",1900)}
 async function api(m,u,b){const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Нет связи с сервером"),{status:r.status,data:j});return j}
 const save=(c,o)=>{o.id=o.id||uid();const{id,...d}=o,full={id,...d},i=S[c].findIndex(x=>x.id===id);if(i>=0)S[c][i]=full;else S[c].push(full);render();return api("PUT","/api/"+c+"/"+id,d).catch(e=>alert("Не удалось сохранить: "+e.message))};
@@ -189,28 +226,46 @@ async function delFile(id){if(!confirm("Удалить документ?"))retur
 function lessonRow(l,showDate){const s=stu(l.studentId)||{name:"(ученик удалён)"},sb=subj(l.subjectId),e=endT(l.time,l.dur),mt=l.meet&&/^https:\/\//.test(l.meet)&&l.status!=="cancel";
 return `<div class="li"><div class="tm"><b>${esc(l.time)}</b><span>${e?"– "+e:""}</span></div>
 <div class="bd"><div><b class="lk" onclick="card('${l.studentId}')">${esc(s.name)}</b> ${sb?tag(sb):""}</div>
-<div class="m">${showDate?dsh(l.date)+" · ":""}<span class="${l.status==="done"?"ok":l.status==="cancel"?"debt":""}">${STAT[l.status]}</span>${l.notes?" · "+esc(l.notes):""}${l.eventId?" · в Google Календаре":""}${S.files.some(f=>f.lessonId===l.id)?" · 📎":""}</div></div>
-<div class="rt"><b>${money(l.amount)}</b><div class="m ${l.status==="done"&&!l.paid?"debt":l.paid?"ok":""}">${l.paid?"✓ оплачено":l.status==="cancel"?"":"не оплачено"}</div>
-<div class="acts">${mt?`<a class="btn sm meet" href="${esc(l.meet)}" target="_blank" rel="noopener">▶ Meet</a>`:""}${l.status==="planned"?`<button class="btn ok2 sm" onclick="setL('${l.id}',{status:'done'})">✓ Проведено</button>`:""}${!l.paid&&l.status!=="cancel"?`<button class="btn alt sm" onclick="setL('${l.id}',{paid:true})">◎ Оплачено</button>`:""}<button class="btn ghost sm" onclick="editLesson('${l.id}')">✏️</button></div></div></div>`}
+<div class="m">${showDate?dsh(l.date)+" · ":""}<span class="pill ${l.status}">${STAT[l.status]}</span>${l.notes?" · "+esc(l.notes):""}${l.status==="cancel"&&l.cancelBy?" · "+esc(l.cancelBy):""}${l.eventId?" · в Google Календаре":""}${S.files.some(f=>f.lessonId===l.id)?" · 📎":""}</div></div>
+<div class="rt"><b>${money(l.amount)}</b><div class="m ${l.status==="done"&&!l.paid?"debt":l.paid?"ok":""}">${l.paid?"✓ оплачено":l.status==="done"?"не оплачено":""}</div>
+<div class="acts">${mt?`<a class="btn sm meet" href="${esc(l.meet)}" target="_blank" rel="noopener">▶ Meet</a>`:""}${l.status==="planned"&&l.date<=today?`<button class="btn ok2 sm" onclick="setL('${l.id}',{status:'done'})">✓ Проведено</button>`:""}${!l.paid&&(l.status==="done"||(l.status==="planned"&&l.date<=today))?`<button class="btn alt sm" onclick="setL('${l.id}',{paid:true})">◎ Оплачено</button>`:""}${l.status==="planned"?`<button class="btn ghost sm" title="Напомнить ученику" onclick="remind('${l.id}')">✉</button>`:""}<button class="btn ghost sm" onclick="editLesson('${l.id}')">✏️</button></div></div></div>`}
 function grp(ls){let o="",last="";ls.forEach(l=>{if(l.date!==last){last=l.date;o+=`<div class="dh">${dl(l.date)}</div>`}o+=lessonRow(l)});return o}
-function setL(id,p){const l=S.lessons.find(x=>x.id===id);save("lessons",{...l,...p});toast("Сохранено ✓")}
+function packAdj(sid,n){const s=stu(sid);if(s)save("students",{...s,packLeft:Math.max(0,(+s.packLeft||0)+n)})}
+function applyPack(rec,old){const was=!!(old&&old.status==="done"&&old.byPack),isDone=rec.status==="done";
+if(!was&&isDone&&!rec.paid){const s=stu(rec.studentId);if(s&&(+s.packLeft||0)>0){rec.paid=true;rec.byPack=true;packAdj(s.id,-1);toast("Списано с абонемента, осталось: "+((+s.packLeft||0)-1))}}
+else if(was&&!isDone){rec.byPack=false;rec.paid=false;packAdj(rec.studentId,1)}
+return rec}
+function setL(id,p){const l=S.lessons.find(x=>x.id===id);save("lessons",applyPack({...l,...p},l));toast("Сохранено ✓")}
+function addPack(id){const s=stu(id),left=+s.packLeft||0;
+modal(`${mh("Абонемент")}<div class="m">Занятия, оплаченные вперёд. Когда вы отметите занятие проведённым, оно само спишется с абонемента и станет оплаченным.</div><label>Остаток занятий</label><input id="f_pk" type="number" min="0" value="${left}"><div class="chips">${[4,8,12].map(n=>`<button type="button" class="chip" onclick="$('#f_pk').value=(+$('#f_pk').value||0)+${n}">+${n}</button>`).join("")}</div><div class="row mf"><button class="btn" onclick="savePack('${id}')">Сохранить</button><button class="btn alt" onclick="card('${id}')">Отмена</button></div>`)}
+function savePack(id){const s=stu(id);save("students",{...s,packLeft:Math.max(0,+$("#f_pk").value||0)});toast("Абонемент обновлён ✓");card(id)}
+function packCard(){const a=S.students.filter(x=>x.active!==false&&x.packLeft!=null&&+x.packLeft<=1);if(!a.length)return"";
+return `<div class="card"><h2>Абонемент заканчивается</h2>${a.map(x=>`<div class="li">${av(x.name)}<div class="bd"><b>${esc(x.name)}</b><div class="m">осталось занятий: ${+x.packLeft||0}</div></div><button class="btn alt sm" onclick="addPack('${x.id}')">Продлить</button></div>`).join("")}</div>`}
+
 const monthLessons=(y,m)=>S.lessons.filter(l=>l.date.startsWith(y+"-"+pad(m+1)));
 function sums(ls){let e=0,d=0,p=0,n=0;ls.forEach(l=>{if(l.status==="done"){n++;l.paid?e+=+l.amount:d+=+l.amount}else if(l.status==="planned")p+=+l.amount});return{e,d,p,n}}
 
 /* ---------- страницы ---------- */
+function debtCard(){const d=S.lessons.filter(l=>l.status==="done"&&!l.paid).sort(byTime);if(!d.length)return"";
+const sum=d.reduce((a,l)=>a+(+l.amount||0),0);
+return `<div class="card"><div class="row"><h2 class="sp" style="margin:0">Ждут оплаты</h2><b class="debt" style="font-size:18px">${money(sum)}</b></div>${d.slice(0,4).map(l=>lessonRow(l,1)).join("")}${d.length>4?`<div class="row" style="margin:8px 0 0"><button class="btn alt sm" onclick="view='money';render()">Ещё занятий: ${d.length-4} — все долги</button></div>`:""}</div>`}
 function nextCard(){const n=new Date(),nowS=ds(n)+" "+pad(n.getHours())+":"+pad(n.getMinutes());
 const l=S.lessons.filter(x=>x.status==="planned"&&(x.date+" "+x.time)>=nowS).sort(byTime)[0];if(!l)return"";
 const s=stu(l.studentId)||{name:"—"},sb=subj(l.subjectId),mt=l.meet&&/^https:\/\//.test(l.meet),diff=Math.round((new Date(l.date+"T"+l.time)-n)/60000);
 const when=l.date===ds(n)?(diff<60?"через "+Math.max(diff,0)+" мин":"сегодня через "+Math.floor(diff/60)+" ч "+diff%60+" мин"):dsh(l.date)+", "+l.time;
 return `<div class="next"><div><span class="m">Следующее занятие</span><div class="nt">${esc(s.name)}</div><div class="m">${when}${sb?" · "+esc(sb.name):""}</div></div><div class="row" style="margin:0">${mt?`<a class="btn meet" href="${esc(l.meet)}" target="_blank" rel="noopener">▶ Войти в Meet</a>`:""}<button class="btn alt" onclick="editLesson('${l.id}')">Открыть</button></div></div>`}
 function setTheme(v){try{localStorage.setItem("theme",v)}catch(e){}document.documentElement.dataset.theme=v}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close_();
+if(e.key==="Enter"&&e.target.matches&&e.target.matches("#box input:not([type=checkbox]):not([type=file])")){const b=document.querySelector("#box .mf .btn");if(b){e.preventDefault();b.click()}}
+if(db&&(((e.metaKey||e.ctrlKey)&&e.key==="k")||(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))){e.preventDefault();openSearch();return}
+if(e.key==="n"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&db&&$("#ov").style.display!=="flex"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();editLesson(null,today)}});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(db&&view==="cal")render()},200)});
 function vHome(){const s=sums(monthLessons(now.getFullYear(),now.getMonth())),debt=sums(S.lessons).d;
 const td=S.lessons.filter(l=>l.date===today&&l.status!=="cancel").sort(byTime),nx=S.lessons.filter(l=>l.date>today&&l.status==="planned").sort(byTime).slice(0,6);
 const start=!S.students.length?`<div class="card"><h2>Давайте начнём 🌱</h2><p class="m">1. Добавьте предметы · 2. Добавьте учеников · 3. Записывайте занятия и прикрепляйте документы.</p><div class="row"><button class="btn" onclick="view='subjects';render()">Добавить предметы</button><button class="btn alt" onclick="editStudent()">Добавить ученика</button></div></div>`:"";
 return `${start}${nextCard()}<div class="stats"><div class="st g"><i>✦</i><b>${money(s.e)}</b><span>Получено в этом месяце</span></div><div class="st"><i>◷</i><b>${money(s.p)}</b><span>Ожидается</span></div>
 <div class="st r" onclick="view='money';render()"><i>◈</i><b>${money(debt)}</b><span>Долги учеников</span></div><div class="st"><i>✓</i><b>${s.n}</b><span>Проведено в месяце</span></div><div class="st"><i>☺</i><b>${S.students.filter(x=>x.active!==false).length}</b><span>Учеников</span></div></div>
-<div class="card"><div class="row"><h2 class="sp" style="margin:0">Сегодня</h2><button class="btn" onclick="editLesson(null,'${today}')">+ Занятие</button></div>${td.length?td.map(l=>lessonRow(l)).join(""):'<div class="empty">Сегодня занятий нет — можно отдохнуть 🌿</div>'}</div>
+${packCard()}${debtCard()}<div class="card"><div class="row"><h2 class="sp" style="margin:0">Сегодня</h2><button class="btn" onclick="editLesson(null,'${today}')">+ Занятие</button></div>${td.length?td.map(l=>lessonRow(l)).join(""):'<div class="empty">Сегодня занятий нет — можно отдохнуть 🌿</div>'}</div>
 <div class="card"><h2>Ближайшие занятия</h2>${nx.length?grp(nx):'<div class="empty">Нет запланированных занятий</div>'}</div>`}
 
 function vMonth(){const off=(new Date(cal.y,cal.m,1).getDay()+6)%7,dim=new Date(cal.y,cal.m+1,0).getDate();let c="";
@@ -219,14 +274,27 @@ for(let i=0;i<off+dim;i++){if(i<off){c+="<div></div>";continue}const d=i-off+1,k
 c+=`<div class="day ${k===today?"t":""} ${k===cal.sel?"s":""}" onclick="cal.sel='${k}';render()"><b>${d}</b>${ls.slice(0,3).map(l=>`<span class="ev" style="background:${esc(color(l.subjectId))}">${esc(l.time)} ${esc((stu(l.studentId)||{}).name||"")}</span>`).join("")}${ls.length>3?`<span class="m">+${ls.length-3}</span>`:""}${ls.length&&window.innerWidth<=800?`<span class="m">● ${ls.length}</span>`:""}</div>`}
 const dd=S.lessons.filter(l=>l.date===cal.sel).sort(byTime);
 return `<div class="card"><div class="row"><button class="btn alt" onclick="cm(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${MON[cal.m]} ${cal.y}</h2><button class="btn alt" onclick="cal.y=now.getFullYear();cal.m=now.getMonth();cal.sel=today;render()">Сегодня</button><button class="btn alt" onclick="cm(1)">→</button></div><div class="cal">${c}</div></div>
-<div class="card"><div class="row"><h2 class="sp" style="margin:0;text-transform:capitalize">${dl(cal.sel)}</h2><button class="btn" onclick="editLesson(null,'${cal.sel}')">+ Записать занятие</button></div>${dd.length?dd.map(l=>lessonRow(l)).join(""):'<div class="empty">В этот день занятий нет</div>'}</div>`}
+<div class="card"><div class="row"><h2 class="sp fl" style="margin:0">${dl(cal.sel)}</h2><button class="btn" onclick="editLesson(null,'${cal.sel}')">+ Записать занятие</button></div>${dd.length?dd.map(l=>lessonRow(l)).join(""):'<div class="empty">В этот день занятий нет</div>'}</div>`}
 function vCal(){return `<div class="seg"><button class="${cal.mode==="week"?"on":""}" onclick="cal.mode='week';render()">Неделя</button><button class="${cal.mode!=="week"?"on":""}" onclick="cal.mode='month';render()">Месяц</button></div>`+(cal.mode==="week"?vWeek():vMonth())}
 function wm(n){const x=new Date(cal.sel+"T12:00");x.setDate(x.getDate()+7*n);cal.sel=ds(x);cal.y=x.getFullYear();cal.m=x.getMonth();render()}
+let gHS=8;const PH=56;
 function vWeek(){const d0=new Date(cal.sel+"T12:00"),st=new Date(d0);st.setDate(d0.getDate()-(d0.getDay()+6)%7);
 const days=[...Array(7)].map((_,i)=>{const x=new Date(st);x.setDate(st.getDate()+i);return ds(x)});
-return `<div class="card"><div class="row"><button class="btn alt" onclick="wm(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${dsh(days[0])} — ${dsh(days[6])}</h2><button class="btn alt" onclick="cal.sel=today;cal.y=now.getFullYear();cal.m=now.getMonth();render()">Сегодня</button><button class="btn alt" onclick="wm(1)">→</button></div>
-<div class="week">${days.map(k=>{const ls=S.lessons.filter(l=>l.date===k&&l.status!=="cancel").sort(byTime);
-return `<div class="wd ${k===today?"t":""}"><div class="wh" onclick="editLesson(null,'${k}')"><span>${dsh(k)}</span><i>+</i></div>${ls.map(l=>`<div class="wl" style="border-left-color:${esc(color(l.subjectId))}" onclick="editLesson('${l.id}')"><b>${esc(l.time)}</b> ${esc((stu(l.studentId)||{}).name||"")}${l.meet?" ▶":""}${l.status==="done"?" ✓":""}</div>`).join("")||'<div class="m we">свободно</div>'}</div>`}).join("")}</div></div>`}
+const head=`<div class="row"><button class="btn alt" onclick="wm(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${dsh(days[0])} — ${dsh(days[6])}</h2><button class="btn alt" onclick="cal.sel=today;cal.y=now.getFullYear();cal.m=now.getMonth();render()">Сегодня</button><button class="btn alt" onclick="wm(1)">→</button></div>`;
+const wk=S.lessons.filter(l=>days.includes(l.date)&&l.status!=="cancel");
+if(window.innerWidth<=800){const dd=S.lessons.filter(l=>l.date===cal.sel).sort(byTime);
+return `<div class="card">${head}<div class="strip">${days.map(k=>`<button class="sd ${k===cal.sel?"on":""} ${k===today?"t":""}" onclick="cal.sel='${k}';render()"><span>${new Date(k+"T12:00").toLocaleDateString("ru-RU",{weekday:"short"})}</span><b>${+k.slice(8)}</b><i style="${wk.some(l=>l.date===k)?"":"visibility:hidden"}"></i></button>`).join("")}</div>
+<div class="row"><h3 class="sp fl" style="margin:0">${dl(cal.sel)}</h3><button class="btn" onclick="editLesson(null,'${cal.sel}')">+ Занятие</button></div>${dd.length?dd.map(l=>lessonRow(l)).join(""):'<div class="empty">В этот день свободно</div>'}</div>`}
+const hrs=wk.map(l=>+l.time.slice(0,2)),hs=Math.min(8,...hrs),he=Math.min(24,Math.max(21,...hrs.map(h=>h+2)));gHS=hs;
+const nowT=(n=>n.getHours()*60+n.getMinutes())(new Date());
+const cols=days.map(k=>{const ls=wk.filter(l=>l.date===k).sort(byTime);
+const ev=ls.map(l=>{const[h,m]=l.time.split(":").map(Number),top=((h-hs)*60+m)/60*PH,ht=Math.max(28,(l.dur||60)/60*PH-3),c=color(l.subjectId);
+return `<div class="ev2 ${l.status}" style="top:${top}px;height:${ht}px;border-left-color:${esc(c)};background:color-mix(in srgb,${esc(c)} 14%,var(--card))" onclick="event.stopPropagation();editLesson('${l.id}')"><b>${esc(l.time)}</b> ${esc((stu(l.studentId)||{}).name||"")}${l.meet?" ▶":""}${l.status==="done"?" ✓":""}</div>`}).join("");
+const nl=k===today&&nowT>=hs*60&&nowT<=he*60?`<div class="nowl" style="top:${(nowT-hs*60)/60*PH}px"></div>`:"";
+return `<div class="dc ${k===today?"t":""}"><div class="dhd" onclick="editLesson(null,'${k}')"><span class="cap">${dsh(k)}</span></div><div class="dbody" style="height:${(he-hs)*PH}px;background-size:100% ${PH}px" onclick="slot(event,'${k}')">${ev}${nl}</div></div>`}).join("");
+const hours=[...Array(he-hs)].map((_,i)=>`<div class="hr" style="height:${PH}px"><span>${pad(hs+i)}:00</span></div>`).join("");
+return `<div class="card">${head}<div class="tg"><div class="tl"><div class="dhd" style="cursor:default"></div>${hours}</div>${cols}</div><div class="m" style="margin-top:8px">Нажмите на свободное место в колонке дня, чтобы записать занятие на это время.</div></div>`}
+function slot(e,k){const r=e.currentTarget.getBoundingClientRect(),min=Math.round((e.clientY-r.top)/PH*2)*30+gHS*60,t=pad(Math.min(23,Math.floor(min/60)))+":"+pad(min%60);editLesson(null,k,null,t)}
 function cm(d){cal.m+=d;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render()}
 
 function vLessons(){const ls=S.lessons.filter(l=>(!lf.st||l.studentId===lf.st)&&(!lf.unpaid||(l.status==="done"&&!l.paid))&&(!lf.when||(lf.when==="future"?l.date>=today:l.date<today))).sort((a,b)=>lf.when==="future"?byTime(a,b):byTime(b,a));
@@ -234,8 +302,8 @@ return `<div class="card"><div class="row"><select class="sp" onchange="lf.st=th
 <label class="c" style="margin:0 0 8px"><input type="checkbox" ${lf.unpaid?"checked":""} onchange="lf.unpaid=this.checked;render()">Только неоплаченные</label>${ls.length?grp(ls):'<div class="empty">Занятий пока нет</div>'}</div>`}
 
 function stuList(){const q=sf.q.toLowerCase(),a=S.students.filter(s=>(!q||(s.name+" "+(s.parent||"")+" "+(s.phone||"")).toLowerCase().includes(q))&&(!sf.sub||s.subjectId===sf.sub)).sort((a,b)=>(b.active!==false)-(a.active!==false)||a.name.localeCompare(b.name));
-return a.length?a.map(s=>{const sm=sums(S.lessons.filter(l=>l.studentId===s.id)),sb=subj(s.subjectId),nf=S.files.filter(f=>f.studentId===s.id).length;
-return `<div class="li click" onclick="card('${s.id}')">${av(s.name)}<div class="bd"><div><b>${esc(s.name)}</b> ${sb?tag(sb):""}${s.active===false?' <span class="tag g0">архив</span>':""}</div><div class="m">${[s.grade,s.phone,nf?"📎 "+nf:""].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div><div class="rt"><b>${money(s.rate)}</b>${sm.d?`<div class="m debt">долг ${money(sm.d)}</div>`:'<div class="m">за занятие</div>'}</div></div>`}).join(""):'<div class="empty">Ничего не найдено. Нажмите «+ Ученик» 🌱</div>'}
+return a.length?a.map(s=>{const sm=sums(S.lessons.filter(l=>l.studentId===s.id)),sb=subj(s.subjectId),nf=S.files.filter(f=>f.studentId===s.id).length,nx=S.lessons.filter(l=>l.studentId===s.id&&l.status==="planned"&&l.date>=today).sort(byTime)[0];
+return `<div class="li click" onclick="card('${s.id}')">${av(s.name)}<div class="bd"><div><b>${esc(s.name)}</b> ${sb?tag(sb):""}${s.active===false?' <span class="tag g0">архив</span>':""}</div><div class="m">${[s.grade,s.phone,nx?"след. "+dsh(nx.date)+" "+nx.time:"нет занятий впереди",s.packLeft!=null?"абонемент: "+(+s.packLeft||0):"",nf?"📎 "+nf:""].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div><div class="rt"><b>${money(s.rate)}</b>${sm.d?`<div class="m debt">долг ${money(sm.d)}</div>`:'<div class="m">за занятие</div>'}</div></div>`}).join(""):'<div class="empty">Ничего не найдено. Нажмите «+ Ученик» 🌱</div>'}
 function vStudents(){return `<div class="card"><div class="row"><input class="sp" style="min-width:140px" placeholder="🔍 Поиск по имени или телефону" value="${esc(sf.q)}" oninput="sf.q=this.value;$('#sl').innerHTML=stuList()"><select style="width:auto" onchange="sf.sub=this.value;$('#sl').innerHTML=stuList()"><option value="">Все предметы</option>${S.subjects.map(s=>`<option value="${s.id}" ${sf.sub===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select><button class="btn" onclick="editStudent()">+ Ученик</button></div><div id="sl">${stuList()}</div></div>`}
 
 function docList(){const q=df.q.toLowerCase(),a=S.files.filter(f=>(!q||f.name.toLowerCase().includes(q))&&(!df.st||(df.st==="-"?!f.studentId:f.studentId===df.st))).sort((x,y)=>y.created-x.created);
@@ -251,12 +319,15 @@ const mx=Math.max(1,...bars.map(b=>b.e));
 return `<div class="card"><div class="row"><button class="btn alt" onclick="fmv(-1)">←</button><h2 class="sp" style="text-align:center;margin:0">${MON[fm.m]} ${fm.y}</h2><button class="btn alt" onclick="fmv(1)">→</button></div>
 <div class="stats"><div class="st g"><b>${money(s.e)}</b><span>Получено</span></div><div class="st r"><b>${money(s.d)}</b><span>Проведено, не оплачено</span></div><div class="st"><b>${money(s.p)}</b><span>Запланировано</span></div><div class="st"><b>${s.n}</b><span>Проведено занятий</span></div></div>
 <h3>Доход за 6 месяцев</h3><div class="bars">${bars.map(b=>`<div class="bar ${b.cur?"cur":""}"><b>${b.e?Math.round(b.e):""}</b><div class="fill" style="height:${b.e/mx*80}%"></div><span>${MON[b.m].slice(0,3)}</span></div>`).join("")}</div>
-<h3>По ученикам</h3>${Object.keys(by).length?Object.entries(by).map(([id,v])=>`<div class="li"><div class="bd"><b>${esc((stu(id)||{name:"—"}).name)}</b></div><div class="rt">${v.n} зан. · ${money(v.e)}${v.d?`<div class="debt">долг ${money(v.d)}</div>`:""}</div></div>`).join(""):'<div class="empty">Нет проведённых занятий</div>'}</div>
+<div class="row" style="margin-top:14px"><button class="btn alt sm" onclick="csvMonth()">⬇ Скачать таблицу за месяц</button></div><h3>По ученикам</h3>${Object.keys(by).length?Object.entries(by).map(([id,v])=>`<div class="li"><div class="bd"><b>${esc((stu(id)||{name:"—"}).name)}</b></div><div class="rt">${v.n} зан. · ${money(v.e)}${v.d?`<div class="debt">долг ${money(v.d)}</div>`:""}</div></div>`).join(""):'<div class="empty">Нет проведённых занятий</div>'}</div>
 <div class="card"><h2>Неоплаченные занятия</h2>${debts.length?grp(debts):'<div class="empty">Долгов нет 🎉</div>'}</div>`}
+function csvMonth(){const ls=monthLessons(fm.y,fm.m).sort(byTime),q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+const rows=[["Дата","Время","Ученик","Предмет","Сумма","Статус","Оплачено","Заметка"],...ls.map(l=>[fd(l.date),l.time,(stu(l.studentId)||{}).name||"",(subj(l.subjectId)||{}).name||"",l.amount,STAT[l.status],l.paid?"да":"нет",l.notes||""])];
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="zanyatiya-"+fm.y+"-"+pad(fm.m+1)+".csv";a.click()}
 function fmv(d){fm.m+=d;if(fm.m<0){fm.m=11;fm.y--}if(fm.m>11){fm.m=0;fm.y++}render()}
 
 function gCard(){let b;
-if(GG.connected)b=`<p>Подключён аккаунт <b>${esc(GG.email||"Google")}</b>. При записи занятия поставьте галочку — встреча Google Meet появится в вашем календаре, а ученик получит приглашение на почту.</p><div class="row"><button class="btn del" onclick="gOff()">Отключить Google</button></div>`;
+if(GG.connected)b=`<p>Подключён аккаунт <b>${esc(GG.email||"Google")}</b>. При записи занятия поставьте галочку — встреча Google Meet появится в вашем календаре, а ученик получит приглашение на почту.</p><div class="row"><button class="btn alt" onclick="gAll()">Создать встречи для всех будущих занятий</button><button class="btn del" onclick="gOff()">Отключить Google</button></div>`;
 else if(GG.configured)b=`<p>Ключ доступа сохранён. Осталось войти в свой Google-аккаунт.</p><div class="row"><a class="btn" href="/api/google/connect">Подключить Google-аккаунт</a><button class="btn alt sm" onclick="GG.configured=false;render()">Ввести другой ключ</button></div>`;
 else b=`<p class="m">Один раз нужно создать бесплатный «ключ доступа» в Google и вставить его сюда. Инструкция ниже.</p><label>Client ID</label><input id="g_id" autocomplete="off"><label>Client Secret</label><input id="g_sec" type="password" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn" onclick="gSaveCfg()">Сохранить ключ</button></div>`;
 const help=GG.connected?"":`<details class="help"><summary>Как получить ключ (пошагово)</summary><ol>
@@ -274,9 +345,10 @@ return `<div class="card"><div class="row"><h2 class="sp" style="margin:0">Пр�
 ${pre.length?`<div class="chips" style="flex-wrap:wrap;margin-bottom:10px">${pre.map(n=>`<button class="chip" onclick="save('subjects',{name:'${n}',color:PAL[S.subjects.length%PAL.length]})">+ ${n}</button>`).join("")}</div>`:""}
 ${S.subjects.map(s=>`<div class="li"><div class="bd">${tag(s)} <span class="m">учеников: ${S.students.filter(x=>x.subjectId===s.id).length}</span></div><button class="btn alt sm" onclick="editSubject('${s.id}')">Изменить</button></div>`).join("")||'<div class="empty">Нажмите на нужные предметы выше</div>'}</div>
 ${gCard()}
-<div class="card"><h2>Настройки</h2><label style="margin-top:0">Валюта</label><select onchange="save('settings',{id:'main',cur:this.value});toast('Валюта изменена')">${["Br","zł","₽","$","€","₴","₸"].map(c=>`<option ${cur()===c?"selected":""}>${c}</option>`).join("")}</select>
+<div class="card"><h2>Настройки</h2><label style="margin-top:0">Валюта</label><select onchange="setSet('cur',this.value);toast('Валюта изменена')">${["Br","zł","₽","$","€","₴","₸"].map(c=>`<option ${cur()===c?"selected":""}>${c}</option>`).join("")}</select>
+<label>Длительность занятия по умолчанию</label><select onchange="setSet('dur',+this.value);toast('Сохранено ✓')">${[30,45,60,90,120].map(n=>`<option value="${n}" ${((S.settings.find(x=>x.id==='main')||{}).dur||60)===n?"selected":""}>${n} мин</option>`).join("")}</select>
 <label>Оформление</label><select onchange="setTheme(this.value)"><option value="light" ${document.documentElement.dataset.theme==="light"?"selected":""}>Светлое</option><option value="dark" ${document.documentElement.dataset.theme==="dark"?"selected":""}>Тёмное</option><option value="auto" ${document.documentElement.dataset.theme==="auto"?"selected":""}>Как на устройстве</option></select>
-<div class="row" style="margin-top:16px"><a class="btn alt" href="/api/export" download="tutor-backup.json">⬇️ Резервная копия данных</a><button class="btn del" onclick="logout()">Выйти из аккаунта</button></div><div class="m">Вы вошли как ${esc(me)}. Документы хранятся в папке data/files рядом с программой.</div></div>`}
+<div class="row" style="margin-top:16px"><a class="btn alt" href="/api/export" download="tutor-backup.json">⬇️ Резервная копия данных</a><button class="btn del" onclick="logout()">Выйти из аккаунта</button></div><div class="m">Вы вошли как ${esc(me)}. Документы хранятся в папке data/files, а ежедневные копии базы в data/backups (последние 14 дней).</div></div>`}
 
 /* ---------- формы ---------- */
 const subjOpts=sel=>`<option value="">— без предмета —</option>`+S.subjects.map(s=>`<option value="${s.id}" ${sel===s.id?"selected":""}>${esc(s.name)}</option>`).join("");
@@ -284,9 +356,9 @@ const telA=p=>p?`<a href="tel:${esc(p.replace(/[^+\d]/g,""))}" class="lnk">${esc
 const mailA=e=>e?`<a href="mailto:${esc(e)}" class="lnk">${esc(e)}</a>`:"";
 function card(id){const s=stu(id);if(!s)return;const sb=subj(s.subjectId),ls=S.lessons.filter(l=>l.studentId===id).sort((a,b)=>byTime(b,a)),sm=sums(ls);
 modal(`<div class="mh">${av(s.name)}<div class="sp"><h2>${esc(s.name)}</h2><div class="m">${sb?tag(sb):""} ${esc(s.grade||"")}${s.active===false?" · в архиве":""}</div></div><button class="x" onclick="close_()">✕</button></div>
-<div class="m" style="line-height:1.9">${s.phone?"📞 "+telA(s.phone)+"<br>":""}${s.email?"✉ "+mailA(s.email)+"<br>":""}${s.parent||s.pphone?"👪 "+esc(s.parent||"Родитель")+" "+telA(s.pphone)+"<br>":""}${s.notes?"📝 "+esc(s.notes):""}</div>
-<div class="mini"><div><span class="m">Ставка</span><b>${money(s.rate)}</b></div><div><span class="m">Проведено</span><b>${sm.n}</b></div><div><span class="m">Оплачено</span><b class="ok">${money(sm.e)}</b></div><div><span class="m">Долг</span><b class="${sm.d?"debt":""}">${money(sm.d)}</b></div></div>
-<div class="row"><button class="btn" onclick="editLesson(null,'${today}','${id}')">+ Занятие</button><button class="btn alt" onclick="editStudent('${id}')">✏️ Изменить</button></div>
+<div class="m" style="line-height:1.9">${s.phone?"📞 "+telA(s.phone)+` · <a class="lnk" target="_blank" rel="noopener" href="https://wa.me/${s.phone.replace(/\D/g,"")}">WhatsApp</a><br>`:""}${s.email?"✉ "+mailA(s.email)+"<br>":""}${s.parent||s.pphone?"👪 "+esc(s.parent||"Родитель")+" "+telA(s.pphone)+"<br>":""}${s.notes?"📝 "+esc(s.notes):""}</div>
+<div class="mini"><div><span class="m">Ставка</span><b>${money(s.rate)}</b></div><div><span class="m">Проведено</span><b>${sm.n}</b></div><div><span class="m">Оплачено</span><b class="ok">${money(sm.e)}</b></div><div><span class="m">Долг</span><b class="${sm.d?"debt":""}">${money(sm.d)}</b></div><div><span class="m">Отмен</span><b>${ls.filter(l=>l.status==="cancel").length}</b></div></div>
+${s.packLeft!=null?`<div class="gbox" style="margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="sp">Абонемент: осталось <b class="${+s.packLeft<=1?"debt":"ok"}">${+s.packLeft||0}</b> занятий</span><button class="btn alt sm" onclick="addPack('${id}')">Изменить</button></div>`:`<div class="row" style="margin-bottom:8px"><button class="btn alt sm" onclick="addPack('${id}')">+ Абонемент</button></div>`}<div class="row"><button class="btn" onclick="editLesson(null,'${today}','${id}')">+ Занятие</button><button class="btn alt" onclick="editStudent('${id}')">✏️ Изменить</button><button class="btn alt" onclick="report('${id}')">Отчёт для родителей</button></div>
 <h3>📎 Документы ученика</h3>${fbox(id,"")}<h3>История занятий</h3>${ls.length?grp(ls.slice(0,15)):'<div class="empty">Занятий ещё не было</div>'}`)}
 function editStudent(id){const s=stu(id)||{name:"",rate:"",active:true};
 modal(`${mh(id?"Ученик":"Новый ученик")}<label>Имя и фамилия</label><input id="f_n" value="${esc(s.name)}">
@@ -304,15 +376,18 @@ function editSubject(id){const s=subj(id)||{name:"",color:PAL[S.subjects.length%
 modal(`${mh(id?"Предмет":"Новый предмет")}<label>Название</label><input id="f_n" value="${esc(s.name)}"><label>Цвет</label><input id="f_c" type="color" value="${esc(s.color)}" style="height:44px;padding:3px">
 <div class="row mf"><button class="btn" onclick="saveSubject('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="if(confirm('Удалить предмет?')){del('subjects','${id}');close_()}">Удалить</button>`:""}</div>`)}
 function saveSubject(id){const n=$("#f_n").value.trim();if(!n)return alert("Введите название");save("subjects",{id:id||undefined,name:n,color:$("#f_c").value});close_();toast("Сохранено ✓")}
-function editLesson(id,date,sid){if(!S.students.length){close_();view="students";render();return toast("Сначала добавьте ученика")}
-const ex=S.lessons.find(x=>x.id===id),s0=stu(sid)||S.students[0],l=ex||{studentId:s0.id,subjectId:s0.subjectId,amount:s0.rate,date:date||today,time:"16:00",dur:60,status:"planned",paid:false,notes:""},cs=stu(l.studentId)||s0;
+const defTime=d=>{if(d===today)return pad(Math.min(21,Math.max(8,now.getHours()+1)))+":00";try{return localStorage.getItem("lastT")||"16:00"}catch(e){return"16:00"}};
+function setD(n){const x=new Date();x.setDate(x.getDate()+n);$("#f_d").value=ds(x)}
+function editLesson(id,date,sid,time){if(!S.students.length){close_();view="students";render();return toast("Сначала добавьте ученика")}
+const ex=S.lessons.find(x=>x.id===id),s0=stu(sid)||S.students[0],l=ex||{studentId:s0.id,subjectId:s0.subjectId,amount:s0.rate,date:date||today,time:time||defTime(date||today),dur:+(S.settings.find(x=>x.id==="main")||{}).dur||60,status:"planned",paid:false,notes:""},cs=stu(l.studentId)||s0;
 const gsec=GG.connected?(l.eventId?`<div class="gbox">Встреча в Google Календаре создана${l.meet?` · <a class="lnk" href="${esc(l.meet)}" target="_blank" rel="noopener">ссылка Meet</a>`:""}. Если измените дату, время или поставите «Отменено», событие обновится само.</div>`:`<label class="c gbox"><input id="f_g" type="checkbox" ${id?"":"checked"}>Создать встречу Google Meet в календаре и пригласить ученика по email</label>`):`<div class="gbox m">Чтобы встречи Google Meet создавались сами, подключите Google в «Настройках».</div>`;
 modal(`${mh(id?"Занятие":"Новое занятие")}<label>Ученик</label><select id="f_st" onchange="pickStu()">${S.students.map(s=>`<option value="${s.id}" ${l.studentId===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select>
 <label>Email ученика (для приглашения)</label><input id="f_em" type="email" value="${esc(cs.email)}" placeholder="name@gmail.com">
-<div class="f2"><div><label>Дата</label><input id="f_d" type="date" value="${l.date}"></div><div><label>Время начала</label><input id="f_t" type="time" value="${esc(l.time)}"></div>
+<div class="f2"><div><label>Дата</label><input id="f_d" type="date" value="${l.date}"><div class="chips"><button type="button" class="chip" onclick="setD(0)">Сегодня</button><button type="button" class="chip" onclick="setD(1)">Завтра</button><button type="button" class="chip" onclick="setD(7)">+ неделя</button></div></div><div><label>Время начала</label><input id="f_t" type="time" value="${esc(l.time)}"></div>
 <div><label>Длительность, мин</label><input id="f_du" type="number" min="0" value="${esc(l.dur)}"><div class="chips">${[30,45,60,90].map(n=>`<button type="button" class="chip" onclick="$('#f_du').value=${n}">${n}</button>`).join("")}</div></div>
 <div><label>Сумма, ${cur()}</label><input id="f_am" type="number" min="0" value="${esc(l.amount)}"></div>
-<div><label>Предмет</label><select id="f_s">${subjOpts(l.subjectId)}</select></div><div><label>Статус</label><select id="f_sta">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${l.status===k?"selected":""}>${v}</option>`).join("")}</select></div></div>
+<div><label>Предмет</label><select id="f_s">${subjOpts(l.subjectId)}</select></div><div><label>Статус</label><select id="f_sta" onchange="$('#cr_box').style.display=this.value==='cancel'?'':'none'">${Object.entries(STAT).map(([k,v])=>`<option value="${k}" ${l.status===k?"selected":""}>${v}</option>`).join("")}</select></div></div>
+<div id="cr_box" style="${l.status==="cancel"?"":"display:none"}"><label>Причина отмены</label><select id="f_cr"><option value="">—</option>${["Ученик отменил","Я отменила","Болезнь","Перенос"].map(x=>`<option ${l.cancelBy===x?"selected":""}>${x}</option>`).join("")}</select></div>
 <label class="c"><input id="f_pd" type="checkbox" ${l.paid?"checked":""}>Оплачено</label>
 ${id?"":`<label>Повторять</label><select id="f_rp"><option value="1">Не повторять</option><option value="4">Каждую неделю — 4 раза</option><option value="8">Каждую неделю — 8 раз</option><option value="12">Каждую неделю — 12 раз</option></select>`}
 ${gsec}
@@ -320,27 +395,58 @@ ${gsec}
 <h3>📎 Документы к занятию</h3>${id?fbox(l.studentId,id):'<div class="m">Сохраните занятие, и здесь можно будет прикрепить документы.</div>'}
 <div class="row mf"><button class="btn" onclick="saveLesson('${id||""}')">Сохранить</button><button class="btn alt" onclick="close_()">Отмена</button><span class="sp"></span>${id?`<button class="btn del" onclick="rmLesson('${id}')">Удалить</button>`:""}</div>`)}
 function pickStu(){const s=stu($("#f_st").value);$("#f_s").value=s.subjectId||"";$("#f_am").value=s.rate||"";$("#f_em").value=s.email||""}
-async function rmLesson(id){if(!confirm("Удалить занятие?"))return;const l=S.lessons.find(x=>x.id===id);if(l&&l.eventId&&GG.connected){try{await api("DELETE","/api/google/event/"+l.eventId)}catch(e){}}del("lessons",id);close_()}
+async function rmLesson(id){const l=S.lessons.find(x=>x.id===id);if(!l)return;const hasEv=!!(l.eventId&&GG.connected);
+if(hasEv&&!confirm("Удалить занятие? Встреча в Google Календаре тоже удалится, ученику уйдёт отмена."))return;
+if(hasEv){try{await api("DELETE","/api/google/event/"+l.eventId)}catch(e){}}
+const copy={...l};if(hasEv){copy.eventId="";copy.meet=""}
+if(l.byPack)packAdj(l.studentId,1);
+del("lessons",id);close_();
+toastUndo("Занятие удалено",()=>{save("lessons",copy);if(copy.byPack)packAdj(copy.studentId,-1)})}
 async function saveLesson(id){const d=$("#f_d").value,t=$("#f_t").value;if(!d||!t)return alert("Укажите дату и время");
+try{localStorage.setItem("lastT",t)}catch(e){}
 const sid=$("#f_st").value,stx=stu(sid),em=$("#f_em").value.trim(),old=S.lessons.find(x=>x.id===id)||{};
-const b={studentId:sid,subjectId:$("#f_s").value,amount:+$("#f_am").value||0,time:t,dur:+$("#f_du").value||0,status:$("#f_sta").value,paid:$("#f_pd").checked,notes:$("#f_no").value},n=id?1:+($("#f_rp")&&$("#f_rp").value)||1;
+const b={studentId:sid,subjectId:$("#f_s").value,amount:+$("#f_am").value||0,time:t,dur:+$("#f_du").value||0,status:$("#f_sta").value,paid:$("#f_pd").checked,notes:$("#f_no").value,cancelBy:$("#f_cr").value},n=id?1:+($("#f_rp")&&$("#f_rp").value)||1;
 if(b.status!=="cancel"&&S.lessons.some(x=>x.id!==id&&x.date===d&&x.time===t&&x.status!=="cancel")&&!confirm("В это время уже есть другое занятие. Всё равно записать?"))return;
 const wantG=GG.connected&&b.status!=="cancel"&&(!!old.eventId||!!($("#f_g")&&$("#f_g").checked));
 if(wantG&&!em&&!confirm("Email ученика не указан: приглашение ему не уйдёт, но встреча появится в вашем календаре. Продолжить?"))return;
 if(stx&&em!==(stx.email||""))save("students",{...stx,email:em});
 const sb=subj(b.subjectId),errs=[],btn=document.querySelector("#box .mf .btn");if(btn){btn.disabled=true;btn.textContent="Сохраняю…"}
 for(let i=0;i<n;i++){const x=new Date(d+"T12:00");x.setDate(x.getDate()+7*i);
-const rec={...b,...(i?{paid:false,status:"planned"}:{}),id:i?uid():(id||uid()),date:ds(x)};if(i===0){rec.eventId=old.eventId||"";rec.meet=old.meet||""}
+const rec={...b,...(i?{paid:false,status:"planned"}:{}),id:i?uid():(id||uid()),date:ds(x)};if(i===0){rec.eventId=old.eventId||"";rec.meet=old.meet||"";rec.byPack=!!old.byPack}
 if(rec.status==="cancel"&&rec.eventId){try{await api("DELETE","/api/google/event/"+rec.eventId)}catch(e){errs.push(e.message)}rec.eventId="";rec.meet=""}
 else if(wantG){try{const r=await api("POST","/api/google/event",{eventId:rec.eventId,addMeet:!!rec.eventId&&!rec.meet,date:rec.date,time:rec.time,dur:rec.dur||60,tz,summary:(sb?"Занятие: "+sb.name:"Занятие")+" — "+(stx?stx.name:""),description:rec.notes||"",email:em});rec.eventId=r.eventId||"";rec.meet=r.meetLink||rec.meet||""}catch(e){errs.push(e.message)}}
-save("lessons",rec)}
+if(i===0)applyPack(rec,id?old:null);save("lessons",rec)}
 cal.sel=d;close_();toast(n>1?"Записано занятий: "+n:"Сохранено ✓");if(errs.length)alert("Занятие сохранено, но с Google возникла проблема:\n"+errs[0])}
+
+/* ---------- напоминания, отчёты, массовые встречи ---------- */
+const firstName=n=>(n||"").trim().split(/\s+/)[0];
+function cpTxt(){const t=$("#r_t");t.select();const done=()=>toast("Скопировано ✓");if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,()=>{document.execCommand("copy");done()});else{document.execCommand("copy");done()}}
+const shareBtns=ph=>`<div class="row" style="margin-top:14px"><button class="btn" onclick="cpTxt()">Копировать</button>${ph?`<button class="btn alt" onclick="window.open('https://wa.me/${ph}?text='+encodeURIComponent($('#r_t').value))">WhatsApp</button>`:""}</div>`;
+function remind(id){const l=S.lessons.find(x=>x.id===id);if(!l)return;const s=stu(l.studentId)||{},e=endT(l.time,l.dur);
+const txt=`Здравствуйте${s.name?", "+firstName(s.name):""}! Напоминаю о занятии: ${dl(l.date)}, ${l.time}${e?"–"+e:""}.`+(l.meet?`\nСсылка на встречу: ${l.meet}`:"")+"\nДо встречи!";
+const ph=(s.phone||s.pphone||"").replace(/\D/g,"");
+modal(`${mh("Напоминание ученику")}<div class="m">Поправьте текст, если нужно, и отправьте.</div><textarea id="r_t" rows="6" style="margin-top:10px">${esc(txt)}</textarea>${shareBtns(ph)}${s.email?`<div class="row"><button class="btn alt" onclick="location.href='mailto:${esc(s.email)}?subject='+encodeURIComponent('Напоминание о занятии')+'&body='+encodeURIComponent($('#r_t').value)">Отправить по почте</button></div>`:""}`)}
+function report(id,ym){const s=stu(id);if(!s)return;ym=ym||today.slice(0,7);
+const opts=[...Array(12)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1),v=d.getFullYear()+"-"+pad(d.getMonth()+1);return `<option value="${v}" ${v===ym?"selected":""}>${MON[d.getMonth()]} ${d.getFullYear()}</option>`}).join("");
+const ls=S.lessons.filter(l=>l.studentId===id&&l.date.startsWith(ym)&&l.status==="done").sort(byTime),sm=sums(ls),[y,m]=ym.split("-");
+const txt=`Отчёт по занятиям\n${s.name} — ${MON[+m-1]} ${y}\n\n`+(ls.length?ls.map(l=>`${fd(l.date)} ${l.time}${subj(l.subjectId)?" · "+subj(l.subjectId).name:""} — ${money(l.amount)}${l.paid?" (оплачено)":""}`).join("\n"):"Проведённых занятий нет")+`\n\nПроведено занятий: ${sm.n}\nСумма: ${money(sm.e+sm.d)}\nОплачено: ${money(sm.e)}\nК оплате: ${money(sm.d)}`;
+modal(`${mh("Отчёт для родителей")}<label>Месяц</label><select onchange="report('${id}',this.value)">${opts}</select><textarea id="r_t" rows="12" style="margin-top:12px">${esc(txt)}</textarea>
+${shareBtns((s.pphone||s.phone||"").replace(/\D/g,""))}<div class="row"><button class="btn alt" onclick="printTxt()">Печать</button><button class="btn ghost" onclick="card('${id}')">← К ученику</button></div>`)}
+function printTxt(){const w=window.open("","_blank");if(!w)return alert("Разрешите всплывающие окна для печати");w.document.write('<pre style="font:17px/1.7 Georgia,serif;white-space:pre-wrap;padding:30px">'+esc($("#r_t").value)+"</pre>");w.document.close();w.print()}
+async function gAll(){const n=new Date(),nowS=ds(n)+" "+pad(n.getHours())+":"+pad(n.getMinutes());
+const ls=S.lessons.filter(l=>l.status==="planned"&&!l.eventId&&(l.date+" "+l.time)>=nowS).sort(byTime);
+if(!ls.length)return alert("Нет будущих занятий без встречи Meet.");
+const wo=ls.filter(l=>!(stu(l.studentId)||{}).email).length;
+if(!confirm(`Создать встречи Meet для занятий: ${ls.length}.\nУченики с указанным email получат приглашения на почту.${wo?`\nУ ${wo} занятий email ученика не указан: приглашения им не уйдут.`:""}\nПродолжить?`))return;
+let ok=0,err="";for(const l of ls){const s=stu(l.studentId)||{},sb=subj(l.subjectId);toast(`Создаю встречи… ${ok+1} из ${ls.length}`);
+try{const r=await api("POST","/api/google/event",{eventId:"",date:l.date,time:l.time,dur:l.dur||60,tz,summary:(sb?"Занятие: "+sb.name:"Занятие")+" — "+(s.name||""),description:l.notes||"",email:s.email||""});save("lessons",{...l,eventId:r.eventId||"",meet:r.meetLink||""});ok++}catch(e){err=e.message;break}}
+alert(`Создано встреч: ${ok}.`+(err?`\nОстановилось из-за ошибки: ${err}`:""))}
 
 /* ---------- каркас ---------- */
 const NAV=[["home","⌂","Главная"],["cal","▦","Календарь"],["lessons","☰","Занятия"],["students","☺","Ученики"],["docs","❏","Документы"],["money","◎","Финансы"],["subjects","✻","Настройки"]];
 const VIEWS={home:vHome,cal:vCal,lessons:vLessons,students:vStudents,docs:vDocs,money:vMoney,subjects:vSubjects};
 const TITLE={cal:"Календарь",lessons:"Занятия",students:"Ученики",docs:"Документы",money:"Финансы",subjects:"Предметы и настройки"};
-function render(){$("#nav").innerHTML=NAV.map(([k,i,n])=>`<button class="${view===k?"on":""}" onclick="view='${k}';render();scrollTo(0,0)"><i>${i}</i>${n}</button>`).join("");$("#fab").style.display=db?"flex":"none";if(!db)return;
+function render(){$("#nav").innerHTML=NAV.map(([k,i,n])=>`<button class="${view===k?"on":""}" onclick="view='${k}';render();scrollTo(0,0)"><i>${i}</i>${n}</button>`).join("");$("#fab").style.display=db?"flex":"none";if(!db)return;if(render.v!==view){render.v=view;const a=$("#app");a.classList.remove("pg");void a.offsetWidth;a.classList.add("pg")}
 const h=now.getHours(),g=h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер";
 const tn=S.lessons.filter(l=>l.date===today&&l.status!=="cancel").length;
 $("#app").innerHTML=(view==="home"?`<div class="hero"><small>Добро пожаловать,</small><h1>${g}</h1><p>${dl(today)}</p><span class="hn">${tn?"Занятий сегодня: "+tn:"Сегодня свободный день"}</span></div>`:`<div class="ph"><h1>${TITLE[view]}</h1></div>`)+VIEWS[view]()}
